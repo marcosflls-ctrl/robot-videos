@@ -15,6 +15,13 @@ descripcion: >-
 hashtags: "#hiperinflación #Alemania #1923 #Weimar #economía #historia"
 
 carpeta: "La hiperinflación alemana (1923)"
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Alemania, uno de los países más ricos del mundo, con una moneda que inspiraba confianza."
+  ruptura: "En un año, una barra de pan pasa de doscientos cincuenta marcos a doscientos un mil millones."
+  escalada: "Guerra pagada con deuda, factura de reparaciones, ocupación del Ruhr e imprenta sin freno, hasta que un sueldo no dura ni una tarde."
+  giro: "Una moneda nueva quita doce ceros y la inflación se para casi de un día para otro."
+  final: "Ahorradores arruinados y deudores salvados: una moneda vale lo que la gente cree que vale."
+
 titulos:
   - "Una barra de pan por 201.000 millones: el año en que el dinero alemán dejó de valer"
   - "Cobraban a mediodía porque por la tarde su sueldo valía la mitad (Alemania, 1923)"
@@ -167,7 +174,7 @@ capitulos:
     short: true
     cierre_short: "Para pagarla, encendieron la imprenta. El resto, en el vídeo del canal"
     gancho_short:
-      - voz: "A Alemania le pasaron una factura de ciento treinta y dos mil millones de marcos oro por perder la guerra."
+      - voz: "Alemania perdió la guerra. Y le pasaron una factura de ciento treinta y dos mil millones de marcos oro."
         tipo: cifra
         valor: 132000
         sufijo: " millones"

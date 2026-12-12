@@ -16,6 +16,13 @@ descripcion: >-
 hashtags: "#MaryCeleste #misterio #barcofantasma #1872 #CasosATrazos"
 
 carpeta: "El Mary Celeste (1872)"
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Un bergantín sale de Nueva York hacia Génova con diez personas, entre ellas la mujer y la hija del capitán."
+  ruptura: "Lo encuentran navegando solo en mitad del Atlántico, intacto y sin nadie a bordo."
+  escalada: "Mala fama, los rescatadores tratados como sospechosos en Gibraltar y teorías de motín, piratas y un calamar gigante que no encajan."
+  giro: "La pista estaba en cubierta: una bomba de agua desmontada apunta a que lo abandonaron por miedo a hundirse."
+  final: "No fue un barco fantasma, sino una decisión tomada con miedo; y lo de los platos calientes es leyenda."
+
 titulos:
   - "Apareció navegando solo en mitad del Atlántico: ¿dónde estaban las diez personas del Mary Celeste?"
   - "Comida para seis meses, la carga intacta y nadie a bordo: el misterio del Mary Celeste"
@@ -214,7 +221,7 @@ capitulos:
     short: true
     cierre_short: "¿Por qué dejaron un barco que flotaba? Te lo cuento en el vídeo del canal"
     gancho_short:
-      - voz: "El capitán se llevó de viaje a su mujer y a su hija de dos años. Ninguno de los tres volvió."
+      - voz: "El capitán se llevó a su mujer y a su hija de dos años. Ninguno de los tres volvió."
         tipo: titulo
         texto: "Se llevó a su familia. No volvieron"
         resaltar: "No volvieron"

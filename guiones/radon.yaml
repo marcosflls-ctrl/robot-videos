@@ -16,6 +16,13 @@ descripcion: >-
 hashtags: "#radón #salud #geología #vivienda #ciencia #España"
 
 carpeta: "El radón"   # nombre de la carpeta en Google Drive
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Nadie piensa que el aire de su propia casa pueda ser radiactivo."
+  ruptura: "Un ingeniero hace saltar la alarma de radiación de una central nuclear que aún no tiene combustible."
+  escalada: "La radiactividad venía de su casa: un gas invisible que sale de las rocas, entra por el suelo y daña los pulmones."
+  giro: "El radón se puede medir en casa sin complicaciones y se puede reducir."
+  final: "Ya sabes dónde hay más en España, cómo medirlo y qué dice la ley."
+
 titulos:
   - "El gas radiactivo que puede haber en tu casa (y cómo saberlo)"
   - "Radón: por qué en Galicia y Madrid deberías medir tu casa"
@@ -119,7 +126,7 @@ gancho:
     texto: "El radón"
     sub: "Un gas radiactivo natural"
     fuente: [9, 10]
-  - voz: "Hoy vamos a ver de dónde sale, por qué daña los pulmones, dónde hay más en España y cómo saber si lo tienes en casa."
+  - voz: "¿Puede haber radón en tu casa ahora mismo? Se puede saber, y es más fácil de lo que parece."
     tipo: lista
     titulo: "En este vídeo"
     puntos: ["De dónde sale el radón", "Por qué daña los pulmones", "Dónde hay más en España", "Cómo se mide y cómo se reduce"]
@@ -297,7 +304,7 @@ capitulos:
     titulo_short: "Por qué el radón puede causar cáncer de pulmón"
     short: true
     gancho_short:
-      - voz: "Después del tabaco, una de las principales causas de cáncer de pulmón es un gas que casi nadie conoce."
+      - voz: "Casi nadie conoce el segundo gran culpable del cáncer de pulmón, después del tabaco."
         tipo: titulo
         texto: "La causa de cáncer de pulmón que nadie conoce"
         resaltar: "nadie conoce"

@@ -16,6 +16,13 @@ descripcion: >-
 hashtags: "#Prestige #Galicia #mareanegra #NuncaMáis #medioambiente #chapapote"
 
 carpeta: "El Prestige (2002)"
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Petroleros viejos, de un solo casco, pasaban a diario frente a la costa gallega."
+  ruptura: "Un petrolero con setenta y siete mil toneladas de fuel se raja en pleno temporal y pide socorro."
+  escalada: "Ningún puerto lo acoge, lo alejan seis días a la deriva, se parte en dos y el fuel llega a más de mil playas."
+  giro: "Miles de voluntarios limpian las playas a mano y nace Nunca Máis."
+  final: "Alejar un problema no lo hace desaparecer, solo lo reparte; y la factura sigue sin cobrarse del todo."
+
 titulos:
   - "El petrolero que nadie quiso en su puerto: seis días a la deriva y una marea negra (Prestige, 2002)"
   - "Lo alejaron de la costa… y el fuel llegó a más de mil playas: qué pasó con el Prestige"
@@ -106,7 +113,7 @@ capitulos:
     short: true
     cierre_short: "Lo que decidieron hacer con él lo cambió todo. Te lo cuento en el vídeo del canal"
     gancho_short:
-      - voz: "Un petrolero de veintiséis años, con un solo casco y setenta y siete mil toneladas de fuel, se rajó en pleno temporal frente a Galicia."
+      - voz: "Un petrolero viejo, de un solo casco, se rajó en pleno temporal frente a Galicia. Llevaba setenta y siete mil toneladas de fuel."
         tipo: cifra
         valor: 77000
         sufijo: " t"

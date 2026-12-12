@@ -40,6 +40,37 @@ Cada vídeo es un archivo `.yaml` de esta carpeta. El robot **Vídeo de historia
 
 `ejemplo.yaml` enseña todos los tipos de escena. Es solo una prueba: no es para publicar.
 
+## La historia en 5 momentos (obligatorio)
+
+Antes de escribir las escenas, se apunta la historia en 5 líneas, una por momento. Si un momento no se puede
+escribir en una línea, ahí es donde la gente deja de ver el vídeo: se arregla la historia antes de seguir.
+
+```yaml
+arco:
+  antes: "cómo eran las cosas: lo contrario de cómo acaba"
+  ruptura: "lo que rompe la normalidad; abre el gancho"
+  escalada: "cada paso cuesta más que el anterior, nunca datos al mismo nivel"
+  giro: "el momento en que todo cambia: la respuesta, la revelación"
+  final: "cómo queda todo después del giro; se acaba ahí, sin despedida larga"
+```
+
+- **Primero el final, luego el principio:** el `antes` es lo contrario del `final` (confiaban en su banco / no pueden
+  sacar su dinero).
+- **La ruptura va en el gancho:** en el vídeo largo, en las primeras frases y sin índice («En este vídeo…»,
+  «Hoy vamos a ver…»); en cada Short, en los 2 primeros segundos (`gancho_short`).
+- **El giro es lo que se recuerda**, con el final (regla del pico y el final de Kahneman): que esté claro y que llegue
+  tarde, cuando la tensión está arriba.
+- **Acabar en lo más alto:** después del giro, lo justo para cerrar. El cierre del canal, corto.
+
+El robot lo comprueba antes de gastar nada en voz o imágenes, y se niega a montar si:
+
+- falta alguno de los 5 momentos de `arco` o no cabe en una línea (30 palabras como mucho);
+- la primera frase del gancho del vídeo largo pasa de 20 palabras, o el gancho tiene un índice;
+- un capítulo con `short: true` no tiene `gancho_short`, su primera frase pasa de 15 palabras o empieza por el contexto
+  («En 1991…», «Corría el año…», «Hace 50 años…»).
+
+No se comprueba en los guiones de prueba (`prueba_*`, `ejemplo`), en los ya publicados ni al hacer solo miniaturas.
+
 ## El arranque del vídeo largo
 
 Los primeros 30 segundos son donde más gente se va. El `gancho` son 2 o 3 escenas que plantean la gran pregunta
@@ -99,6 +130,7 @@ fuentes:                      # cada dato del guion apunta a una de estas
     cita: "Autor (año). Título. Publicación." # lo que va en la descripción
     url: "https://..."
 
+arco: {antes, ruptura, escalada, giro, final}   # obligatorio: la historia en 5 líneas (ver arriba)
 gancho: [escenas]             # lo primero que se oye, antes de la cabecera: 2 o 3 escenas, sin índice («En este vídeo…»)
 capitulos:
   - titulo: "Nombre del capítulo"

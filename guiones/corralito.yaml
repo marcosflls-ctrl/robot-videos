@@ -13,6 +13,13 @@ descripcion: >-
 hashtags: "#historia #economía #Argentina #corralito #2001 #convertibilidad"
 
 carpeta: "El corralito (2001)"   # nombre de la carpeta en Google Drive
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Un peso valía un dólar por ley y los argentinos confiaban en sus bancos."
+  ruptura: "Un lunes de diciembre de 2001, millones van al banco y no pueden sacar su propio dinero."
+  escalada: "El uno a uno ahoga la economía, huyen los depósitos, llega el corralito, cinco presidentes en trece días y la pesificación."
+  giro: "Argentina deja de pagar su deuda y rompe el uno a uno: los dólares del banco se devuelven en pesos."
+  final: "Un país empobrecido que se recupera poco a poco, y la lección: fijar la moneda por ley no basta si falta la confianza."
+
 titulos:
   - "El corralito: el día que los argentinos no pudieron sacar su dinero (2001)"
   - "Solo 250 pesos a la semana: así se congelaron los ahorros de un país"
@@ -112,7 +119,7 @@ capitulos:
     titulo_short: "La ley que hizo que un peso valiera un dólar"
     short: true
     gancho_short:
-      - voz: "En 1991, Argentina decidió por ley que un peso valdría lo mismo que un dólar. Funcionó. Hasta que dejó de funcionar."
+      - voz: "Un peso valía exactamente un dólar. Por ley. Funcionó. Hasta que dejó de funcionar."
         tipo: titulo
         texto: "Un peso = un dólar"
         resaltar: "un dólar"
@@ -207,7 +214,7 @@ capitulos:
     titulo_short: "Cuando los ahorradores vaciaron los bancos argentinos"
     short: true
     gancho_short:
-      - voz: "En un solo año, los argentinos sacaron de los bancos casi veinte mil millones de dólares."
+      - voz: "Los argentinos sacaron casi veinte mil millones de dólares de los bancos en un año."
         tipo: titulo
         texto: "La gran huida del dinero"
         resaltar: "huida"
@@ -256,7 +263,7 @@ capitulos:
     titulo_short: "Así funcionaba el corralito argentino"
     short: true
     gancho_short:
-      - voz: "Imagina ir al banco y que te digan que de tu propio dinero solo puedes sacar doscientos cincuenta pesos a la semana."
+      - voz: "Vas a tu banco y solo te dejan sacar doscientos cincuenta pesos a la semana. De tu propio dinero."
         tipo: titulo
         texto: "Solo 250 pesos a la semana"
         resaltar: "250 pesos"
@@ -308,7 +315,7 @@ capitulos:
     titulo_short: "Diciembre de 2001: cinco al mando de Argentina en trece días"
     short: true
     gancho_short:
-      - voz: "En diciembre de 2001, cinco personas pasaron por la presidencia de Argentina en solo trece días."
+      - voz: "Cinco personas pasaron por la presidencia de Argentina en solo trece días."
         tipo: titulo
         texto: "Cinco al mando en trece días"
         resaltar: "trece días"
@@ -414,7 +421,7 @@ capitulos:
     titulo_short: "Qué aprendió Argentina del corralito"
     short: true
     gancho_short:
-      - voz: "En 2002, la economía argentina cayó casi un once por ciento. Más de la mitad del país quedó en la pobreza."
+      - voz: "La economía argentina cayó casi un once por ciento en 2002. Más de la mitad del país quedó en la pobreza."
         tipo: titulo
         texto: "Más de la mitad, en la pobreza"
         resaltar: "la pobreza"

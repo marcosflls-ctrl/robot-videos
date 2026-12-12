@@ -16,6 +16,13 @@ descripcion: >-
 hashtags: "#Diatlov #misterio #Urales #1959 #avalancha #CasosATrazos"
 
 carpeta: "El paso Diátlov (1959)"   # nombre de la carpeta en Google Drive
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Diez estudiantes expertos salen de excursión por los Urales en pleno invierno; uno se vuelve a casa enfermo."
+  ruptura: "Nueve montañistas rajan su tienda desde dentro y huyen a treinta bajo cero, algunos en calcetines."
+  escalada: "Aparecen muertos, los últimos con heridas inexplicables, y durante sesenta años crecen las teorías: militares, yetis, extraterrestres."
+  giro: "En 2021, dos científicos suizos explican cómo una pequeña avalancha encaja con casi todas las pistas."
+  final: "El caso no está cerrado del todo, pero la explicación más sólida no tiene nada de sobrenatural."
+
 titulos:
   - "El paso Diátlov: nueve montañistas huyeron de su tienda en plena noche (1959)"
   - "Rajaron su tienda desde dentro a 30 bajo cero: qué pasó en el paso Diátlov"
@@ -99,7 +106,7 @@ gancho:
     texto: "Sesenta años de teorías"
     ambiente: nieve
     fuente: 6
-  - voz: "Hoy te cuento lo que se sabe, lo que se inventó y la explicación que la ciencia propuso en 2021."
+  - voz: "Pero en 2021, dos científicos propusieron una explicación que encaja con casi todas las pistas."
     tipo: presentador
     kicker: "El paso Diátlov"
     texto: "¿Qué pasó aquella noche?"
@@ -423,7 +430,7 @@ capitulos:
     titulo_short: "La explicación científica del paso Diátlov"
     short: true
     gancho_short:
-      - voz: "Sesenta años después, dos científicos suizos encontraron una explicación que encaja con casi todas las pistas."
+      - voz: "Sesenta años después, la ciencia encontró una explicación que encaja con casi todas las pistas."
         tipo: titulo
         texto: "La ciencia propone una respuesta"
         resaltar: "respuesta"
