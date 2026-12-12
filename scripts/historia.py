@@ -30,6 +30,7 @@ import hashlib
 import math
 import os
 import random
+import re
 import subprocess
 import tempfile
 import time
@@ -145,6 +146,74 @@ def cargar_guion(nombre):
     g["_fuentes"] = fuentes
     g["_nombre"] = nombre
     return g
+
+
+# =====================================================================
+#  La historia en 5 momentos (antes, ruptura, escalada, giro, final)
+# =====================================================================
+
+ARCO = {
+    "antes": "cómo eran las cosas (lo contrario de cómo acaba)",
+    "ruptura": "lo que rompe la normalidad, en los 2 primeros segundos",
+    "escalada": "cómo sube la tensión: cada paso cuesta más que el anterior",
+    "giro": "el momento en que todo cambia (la respuesta, la revelación)",
+    "final": "cómo queda todo después del giro: se acaba ahí, sin despedida",
+}
+# Arranques de enciclopedia en un Short: el contexto antes que la anomalía («En 1977…», «Corría el año…»).
+_ARRANQUE_FLOJO = re.compile(
+    r"^\W*(en\s+(el\s+año\s+)?\d{3,4}\b|en\s+(los\s+años|el\s+siglo)\b|corr[ií]a\s+el\s+año|hace\s+\d+\s+años|"
+    r"en\s+este\s+v[ií]deo|hoy\s+(vamos|os|te)\b|bienvenid)", re.I)
+# El índice del vídeo en el gancho («En este vídeo veremos…», «Hoy vamos a ver…»): ahí es donde más gente se va.
+_INDICE = re.compile(r"\b(en\s+este\s+v[ií]deo|hoy\s+(vamos|os\s+cuento|te\s+cuento)|vamos\s+a\s+(ver|seguir|descubrir|repasar|contar))\b", re.I)
+
+
+def _primera_frase(escenas):
+    for e in escenas or []:
+        voz = str(e.get("voz") or "").strip()
+        if voz:
+            return re.split(r"(?<=[.!?…])\s+", voz)[0]
+    return ""
+
+
+def revisar_arco(g):
+    """Antes de gastar en voz e imágenes: el guion cuenta una historia con sus 5 momentos y engancha al empezar."""
+    errores = []
+    arco = g.get("arco") if isinstance(g.get("arco"), dict) else {}
+    for clave, que_es in ARCO.items():
+        texto = str(arco.get(clave) or "").strip()
+        if not texto:
+            errores.append(f"falta «arco: {clave}» ({que_es}), en una línea")
+        elif len(texto.split()) > 30:
+            errores.append(f"«arco: {clave}» tiene que caber en una línea (30 palabras como mucho)")
+
+    def gancho(escenas, donde, maximo):
+        frase = _primera_frase(escenas)
+        if not frase:
+            return
+        n = len(frase.split())
+        if n > maximo:
+            errores.append(f"{donde}: la primera frase tiene {n} palabras; con {maximo} o menos llega en los primeros segundos")
+        if _ARRANQUE_FLOJO.search(frase):
+            errores.append(f"{donde}: empieza por el contexto («{' '.join(frase.split()[:5])}…»); empieza por la anomalía o el clímax")
+
+    frase = _primera_frase(g.get("gancho"))
+    if frase and len(frase.split()) > 20:
+        errores.append(f"gancho del vídeo largo: la primera frase tiene {len(frase.split())} palabras; con 20 o menos engancha antes")
+    for i, e in enumerate(g.get("gancho") or [], 1):
+        m = _INDICE.search(str(e.get("voz") or ""))
+        if m:
+            errores.append(f"gancho del vídeo largo, escena {i}: «{m.group(0)}…» es un índice; plantea la pregunta y entra en la historia")
+    for c, cap in enumerate(g.get("capitulos") or [], 1):
+        if not cap.get("short"):
+            continue
+        if not _lista(cap.get("gancho_short")):
+            errores.append(f"capítulo {c} (Short): falta «gancho_short», la frase que engancha en los 2 primeros segundos")
+        else:
+            gancho(_lista(cap.get("gancho_short")), f"capítulo {c} (gancho del Short)", 15)
+    if errores:
+        raise SystemExit("::error::El guion no pasa la revisión de la historia (guiones/LEEME.md, «La historia en 5 momentos»). "
+                         "No se ha gastado nada:\n  - " + "\n  - ".join(errores))
+    print("Historia en 5 momentos:\n" + "\n".join(f"  {k}: {str(arco[k]).strip()}" for k in ARCO))
 
 
 def todas_las_escenas(g):
@@ -1375,6 +1444,8 @@ def main():
             f"::error::El guion «{nombre}» tiene «publicado: true»: ese vídeo ya está en YouTube y no se vuelve a montar "
             "(evita gastar en imágenes y voz por error). Si de verdad quieres rehacerlo, lanza el robot otra vez "
             "marcando «Volver a montar un vídeo ya publicado».")
+    if que != "miniaturas" and not g.get("publicado") and not nombre.startswith(("prueba", "ejemplo")):
+        revisar_arco(g)  # antes de gastar nada; las pruebas y los vídeos ya publicados no la pasan
     canal = cargar_canal(str(g.get("canal") or "historia").strip())
     print(f"Canal: {canal['marca']}")
     SALIDA.mkdir(exist_ok=True)

@@ -15,6 +15,13 @@ descripcion: >-
 hashtags: "#residuos #reciclaje #basura #economíacircular #medioambiente #España"
 
 carpeta: "Residuos"
+arco:                         # la historia en 5 momentos (guiones/LEEME.md)
+  antes: "Tiramos la basura y damos por hecho que desaparece al cerrar la tapa."
+  ruptura: "Una empresa química vende por un dólar un terreno lleno de veneno y encima construyen un colegio."
+  escalada: "Love Canal, el vertedero de Zaldibar que sepulta a dos trabajadores y un plástico que casi no se recicla de verdad."
+  giro: "Lo mejor no es reciclar sino no generar el residuo, y las nuevas reglas empujan en esa dirección."
+  final: "La próxima vez que bajes la basura sabrás todo lo que viene detrás."
+
 titulos:
   - "Vendieron por 1 dólar un terreno lleno de veneno… y construyeron un colegio encima"
   - "Por qué tu botella de plástico probablemente no se recicla"
@@ -121,7 +128,7 @@ gancho:
     escena: *contenedores
     texto: "La basura no desaparece"
     fuente: 1
-  - voz: "Vamos a seguir el viaje de tu basura: cuánta hacemos, qué pasa cuando se gestiona mal, cómo se recicla y qué cambian las nuevas leyes."
+  - voz: "Y la que tiras tú también hace un viaje. A veces acaba muy mal."
     tipo: lista
     titulo: "En este vídeo"
     puntos: ["Qué es un residuo y cuánto hacemos", "Dos desastres: Love Canal y Zaldibar", "Por qué es mejor no generarlo", "Cómo se recoge y se recicla", "Las nuevas reglas de la basura"]
@@ -398,7 +405,7 @@ capitulos:
     titulo_short: "Lo que pasa con tu botella después del contenedor amarillo"
     short: true
     gancho_short:
-      - voz: "De cada cien kilos de plástico que tiramos en el mundo, solo nueve se reciclan de verdad. ¿Y tu botella?"
+      - voz: "En el mundo solo se recicla de verdad el nueve por ciento del plástico. ¿Y tu botella?"
         tipo: cifra
         valor: 9
         sufijo: " %"
