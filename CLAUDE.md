@@ -9,7 +9,8 @@ Da servicio a dos grupos de vídeos:
 
 - **Webs** (Shorts verticales): Zona Leonida (GTA VI), Al Final de Mes y Dinero en Claro.
 - **Canales de YouTube**: El Precio de la Historia, Casos a trazos, Bitácora de la Tierra y Dale al Coco (quiz).
-  Además, hay un robot que solo graba la voz para los vídeos animados 2D de historia alternativa.
+  Además, hay robots que solo graban la voz: para los vídeos animados 2D de historia alternativa y para los Shorts
+  animados con la skill Boris 3D, que se renderizan en el ordenador de Marcos.
 
 ## Normas para trabajar con Marcos
 
@@ -31,6 +32,7 @@ Da servicio a dos grupos de vídeos:
 | Vídeo de quiz | `video-quiz.yml` | cada día, 16:37 UTC | `quiz.py`, `quiz_largo.py` | Telegram y Drive |
 | Vídeo largo (historia y misterios) | `video-historia.yml` | a mano | `historia.py` | Telegram y Drive |
 | Voz para vídeo animado 2D | `voz-guion.yml` | a mano | `voz_guion.py` | Telegram |
+| Voz para Short de Boris 3D | `voz-boris.yml` | a mano | `voz_boris.py` | Telegram (.zip para la skill Boris 3D) |
 | Vídeo GTA (motor nuevo) | `video-gta-lienzo.yml` | a mano | `video_lienzo.py` + `remotion/` | Telegram |
 | Vídeo GTA (prueba) | `video-gta.yml` | a mano | `video_gta.py` | Telegram |
 | Vídeo de física (prueba) | `video-fisica.yml` | a mano | `video_fisica.py` | Telegram |

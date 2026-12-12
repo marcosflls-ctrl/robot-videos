@@ -1,0 +1,130 @@
+"""Graba la voz de un Short para la skill de animación «Boris 3D», con la voz de Gemini de cada canal.
+
+Pegas el guion y eliges el canal; el robot devuelve una carpeta lista para copiar dentro del proyecto de Boris:
+    salida/<nombre>/audio/voice.wav   la voz, ya con la velocidad del canal
+    salida/<nombre>/script.txt        el guion, una frase por línea
+    salida/<nombre>/words.json        el momento de cada palabra (para subtítulos y para mover los planos)
+
+Así el ordenador de Marcos no necesita instalar ningún reconocedor de voz: los tiempos salen de aquí.
+
+Variables:
+    CANAL           historia | medioambiente | historia_alternativa
+    TITULO          título del vídeo (solo para el nombre de la carpeta)
+    GUION           texto del guion
+    VELOCIDAD       vacío o «canal» = la del canal; si no, un número (1.1 = un 10 % más rápida)
+    GEMINI_API_KEY  clave de la API de Gemini
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from voz_guion import ESTILO as ESTILO_2D, PAUSA, nombre_archivo, tandas
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+# Lo que cada canal pide a la voz. «historia_alternativa» es el canal «¿Qué habría pasado si…?»,
+# que ya usaba Orus con el robot «Voz para vídeo animado 2D».
+CANALES = {
+    "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
+    "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
+    "historia_alternativa": {"voz": "Orus", "estilo": ESTILO_2D, "velocidad": 1.15},
+}
+PALABRAS_POR_SEGUNDO_AVISO = 3.3   # más rápido que esto se entiende mal en un Short
+
+
+def ajustes_canal(canal: str) -> dict:
+    if canal not in CANALES:
+        raise SystemExit(f"::error::Canal desconocido: {canal}. Usa uno de: {', '.join(CANALES)}")
+    base = dict(CANALES[canal])
+    if "yaml" in base:
+        datos = yaml.safe_load((RAIZ / base["yaml"]).read_text(encoding="utf-8")) or {}
+        base["voz"] = datos.get("voz") or "Charon"
+        base["estilo"] = " ".join(str(datos.get("estilo_voz") or "").split())
+        if datos.get("velocidad_voz"):
+            base["velocidad"] = float(datos["velocidad_voz"])
+    return base
+
+
+def frases_por_linea(guion: str) -> str:
+    """Una frase por línea, como la escribe la skill en script.txt."""
+    frases = re.findall(r"[^.!?…]+(?:\.\.\.|[.!?…]+)?[\"'»”]?", guion)
+    return "\n".join(f.strip() for f in frases if f.strip()) + "\n"
+
+
+def acelerar(entrada: Path, salida: Path, velocidad: float):
+    filtro = [] if abs(velocidad - 1.0) < 1e-3 else ["-filter:a", f"atempo={velocidad:.3f}"]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(entrada), *filtro,
+                    "-ar", "48000", "-ac", "1", str(salida)], check=True)
+
+
+def main():
+    canal = (os.environ.get("CANAL") or "").strip()
+    titulo = (os.environ.get("TITULO") or "").strip()
+    guion = re.sub(r"\s+", " ", os.environ.get("GUION") or "").strip()
+    if not titulo or not guion:
+        raise SystemExit("::error::Falta el título o el guion.")
+
+    ajustes = ajustes_canal(canal)
+    pedida = (os.environ.get("VELOCIDAD") or "").strip().lower()
+    velocidad = ajustes["velocidad"] if pedida in ("", "canal") else float(pedida.replace(",", "."))
+    if not 0.8 <= velocidad <= 1.3:
+        raise SystemExit("::error::La velocidad tiene que estar entre 0.8 y 1.3.")
+
+    os.environ["GEMINI_VOZ"] = ajustes["voz"]
+    if ajustes.get("estilo"):
+        os.environ["GEMINI_ESTILO"] = ajustes["estilo"]
+    from motor_gemini import MotorVozGemini
+    voz = MotorVozGemini()
+
+    nombre = nombre_archivo(titulo)
+    carpeta = Path("salida") / nombre
+    (carpeta / "audio").mkdir(parents=True, exist_ok=True)
+
+    # 1. La voz, en tandas cortadas al final de una frase
+    partes = tandas(guion)
+    print(f"Canal: {canal} · voz {ajustes['voz']} · velocidad {velocidad} · {len(guion.split())} palabras")
+    silencio = np.zeros(int(PAUSA * voz.sr), dtype=np.float32)
+    trozos = []
+    for i, p in enumerate(partes, 1):
+        print(f"Tanda {i}/{len(partes)}")
+        trozos += [voz.decir(p), silencio]
+    cruda = carpeta / "audio" / "voz_cruda.wav"
+    sf.write(cruda, np.concatenate(trozos[:-1]), voz.sr)
+
+    # 2. La velocidad del canal (atempo no cambia el tono)
+    final = carpeta / "audio" / "voice.wav"
+    acelerar(cruda, final, velocidad)
+    cruda.unlink()
+
+    # 3. El momento de cada palabra, con el reconocedor de voz local (faster-whisper)
+    from tiempos_palabras import de_frase
+    wav, sr = sf.read(final, dtype="float32")
+    if wav.ndim > 1:
+        wav = wav.mean(axis=1)
+    palabras = de_frase(wav, sr, guion)
+    (carpeta / "words.json").write_text(
+        json.dumps([{"w": w, "s": s, "e": e} for w, s, e in palabras], ensure_ascii=False) + "\n", encoding="utf-8")
+    (carpeta / "script.txt").write_text(frases_por_linea(guion), encoding="utf-8")
+
+    dur = len(wav) / sr
+    ritmo = len(palabras) / dur if dur else 0
+    print(f"Listo: {nombre} · {dur:.1f} s · {ritmo:.1f} palabras por segundo")
+    if ritmo > PALABRAS_POR_SEGUNDO_AVISO:
+        print(f"::warning::La voz va muy deprisa ({ritmo:.1f} palabras/s). Baja la velocidad o recorta el guion.")
+    if dur > 60:
+        print(f"::warning::Dura {dur:.0f} s: más de un minuto. Para un Short conviene recortar el guion.")
+    Path("nombre.txt").write_text(nombre, encoding="utf-8")
+    Path("duracion.txt").write_text(f"{dur:.1f}", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
