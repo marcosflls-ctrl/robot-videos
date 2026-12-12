@@ -1,0 +1,84 @@
+# Voz para los Shorts animados con la skill «Boris 3D» (se renderizan en el ordenador de Marcos).
+# Eliges el canal y pegas el guion; el robot graba la voz de Gemini de ese canal, mide cuándo suena cada palabra
+# y te manda por Telegram un .zip con voice.wav, script.txt y words.json. NO publica nada.
+# Gasta cupo de la voz de Gemini (un Short son 1 o 2 peticiones).
+# Se lanza a mano: pestaña "Actions" -> "Voz para Short de Boris 3D" -> "Run workflow".
+
+name: Voz para Short de Boris 3D
+
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canal (cada uno tiene su voz)"
+        type: choice
+        options: ["historia", "medioambiente", "historia_alternativa"]
+        default: "historia"
+      titulo:
+        description: "Título del Short (solo para el nombre de la carpeta)"
+        type: string
+        required: true
+      guion:
+        description: "El guion entero"
+        type: string
+        required: true
+      velocidad:
+        description: "Velocidad de la voz («canal» = la del canal; 1.1 = un 10 % más rápida)"
+        type: choice
+        options: ["canal", "1.0", "1.05", "1.1", "1.15", "1.2"]
+        default: "canal"
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar programas del sistema
+        timeout-minutes: 5
+        run: |
+          if ! which ffmpeg; then
+            pip install --quiet imageio-ffmpeg
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+      - name: Instalar librerías
+        run: pip install --quiet numpy soundfile num2words pyyaml faster-whisper
+      - name: Grabar la voz y medir las palabras
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CANAL: ${{ github.event.inputs.canal }}
+          TITULO: ${{ github.event.inputs.titulo }}
+          GUION: ${{ github.event.inputs.guion }}
+          VELOCIDAD: ${{ github.event.inputs.velocidad }}
+          WHISPER_MODELO: small
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Falta la clave GEMINI_API_KEY. Mira el README."
+            exit 1
+          fi
+          python scripts/voz_boris.py
+          N=$(cat nombre.txt)
+          echo "NOMBRE=$N" >> "$GITHUB_ENV"
+          echo "DURACION=$(cat duracion.txt)" >> "$GITHUB_ENV"
+          (cd salida && zip -qr "../voz-$N.zip" "$N")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz-boris-${{ env.NOMBRE }}
+          path: salida/
+      - name: Mandarlo por Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram no está configurado: descarga los archivos en el apartado 'Artifacts' de esta ejecución."
+            exit 0
+          fi
+          API="https://api.telegram.org/bot${TELEGRAM_TOKEN}"
+          curl -s -o /dev/null -F chat_id="$TELEGRAM_CHAT_ID" -F document=@"voz-${NOMBRE}.zip" \
+            -F caption="🎙️ Voz para Boris 3D (${{ github.event.inputs.canal }}, ${DURACION} s). Descomprímelo dentro de la carpeta del proyecto." \
+            "$API/sendDocument"
+          echo "Enviado: voz-${NOMBRE}.zip"
