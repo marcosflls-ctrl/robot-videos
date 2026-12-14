@@ -252,6 +252,11 @@ y se guardan: si no cambias la descripción, no se vuelven a pagar. El estilo co
 
 Colores que se pueden usar: `acento` (rojo anaranjado), `acento2` (dorado), `texto`, `suave`, `sube`, `baja`.
 
+### Clips animados propios
+
+En vez de generar las imágenes con la API, el robot puede usar clips hechos por ti, en el largo y en los Shorts. Paso a
+paso en [CLIPS.md](../CLIPS.md). Si ya has subido clips, no cambies el orden de las escenas: van por número.
+
 ### Montar solo algunos Shorts
 
 Al lanzar el robot, en «Solo estos Shorts» escribe los números de capítulo separados por comas (por

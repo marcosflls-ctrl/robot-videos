@@ -22,6 +22,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import clips
+
 RAIZ = Path(__file__).resolve().parent.parent
 CACHE = RAIZ / "cache_imagenes"
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -85,6 +87,8 @@ def generar(escena, canal):
     credito = str(cfg.get("credito") or "Ilustración")
     if ruta.exists():
         return Image.open(ruta).convert("RGB"), credito
+    if clips.solo():  # «solo mis clips»: no se genera ninguna imagen nueva
+        return None, ""
     global _sin_acceso
     clave = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if _sin_acceso:
@@ -176,6 +180,8 @@ def generar_imagen(texto, canal, referencias=(), aspecto="16:9", con_estilo=True
     ruta = CACHE / f"ref_{clave_cache}.png"
     if ruta.exists():
         return Image.open(ruta).convert("RGB")
+    if clips.solo():  # «solo mis clips»: no se genera ninguna imagen nueva
+        return None
     global _sin_acceso
     clave = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if _sin_acceso or not clave:

@@ -13,10 +13,15 @@ on:
         type: string
         default: "ejemplo"
       que:
-        description: "Qué montar: todo (largo + Shorts), solo el largo, solo los Shorts o solo las miniaturas y títulos (sin voz, casi gratis)"
+        description: "Qué montar: todo (largo + Shorts), solo el largo, solo los Shorts, solo las miniaturas y títulos (sin voz, casi gratis) o solo la lista de clips para Gemini o Flow (gratis)"
         type: choice
-        options: ["todo", "largo", "shorts", "miniaturas"]
+        options: ["todo", "largo", "shorts", "miniaturas", "clips"]
         default: "todo"
+      mis_clips:
+        description: "Mis clips animados (los que subes a videos-cortos; ver CLIPS.md)"
+        type: choice
+        options: ["si, los que haya", "no", "solo mis clips (no genera imágenes)"]
+        default: "si, los que haya"
       shorts:
         description: "Solo estos Shorts: números de capítulo separados por comas, p. ej. 1,4,6 (vacío = todos)"
         type: string
@@ -86,6 +91,8 @@ jobs:
           VOZ_HISTORIA: ${{ github.event.inputs.voz }}
           VELOCIDAD_VOZ: ${{ github.event.inputs.velocidad }}
           SIN_VOZ: ${{ github.event.inputs.sin_voz == 'true' && '1' || '' }}
+          MIS_CLIPS: ${{ github.event.inputs.mis_clips }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
           REMONTAR: ${{ github.event.inputs.remontar == 'true' && '1' || '' }}
           VOZ_MOTOR: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -93,7 +100,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         working-directory: scripts
         run: |
-          if [ -z "$SIN_VOZ" ] && [ "$QUE" != "miniaturas" ] && [ -z "$GEMINI_API_KEY" ]; then
+          if [ -z "$SIN_VOZ" ] && [ "$QUE" != "miniaturas" ] && [ "$QUE" != "clips" ] && [ -z "$GEMINI_API_KEY" ]; then
             echo "::error::Falta la clave GEMINI_API_KEY para la voz. Mira el README."
             exit 1
           fi
@@ -170,7 +177,7 @@ jobs:
               -F caption="Vídeo largo (copia ligera para el móvil). El de calidad completa está en GitHub: Actions → esta ejecución → Artifacts." \
               "$API/sendVideo")" "$f"
           done
-          for f in "${GUION}"_descripcion.txt "${GUION}"_largo.srt; do
+          for f in "${GUION}"_clips.txt "${GUION}"_descripcion.txt "${GUION}"_largo.srt; do
             comprobar "$(curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F document=@"$f" "$API/sendDocument")" "$f"
           done
           for f in "${GUION}"_short_[0-9][0-9].mp4; do

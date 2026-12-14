@@ -15,6 +15,8 @@ Variables:
                 categoría que toca hoy (canal_quiz.yaml -> plan_semana).
     SIN_VOZ=1   prueba sin voz ni imágenes (gratis), para ver el montaje.
     REMONTAR=1  volver a montar un quiz marcado «publicado: true».
+    MIS_CLIPS   si | no | solo: usar los clips animados propios (ver clips.py y CLIPS.md).
+    LISTA_CLIPS=1  solo escribe la lista de clips que se pueden hacer (no gasta nada).
     GEMINI_API_KEY, VOZ_QUIZ (otra voz), VELOCIDAD_VOZ.
 
     python quiz.py              monta el vídeo
@@ -36,6 +38,7 @@ import soundfile as sf
 import yaml
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import clips
 import marca_quiz
 import sonido
 
@@ -316,6 +319,48 @@ def voces(textos, canal):
 #  Ilustraciones
 # =====================================================================
 
+def asignar_clips(q):
+    """Pone a cada pregunta su clip, si lo hay: 1.mp4 es el de la pregunta 1."""
+    hay = clips.por_escena(clips.traer(q["_nombre"]), {(i,) for i in range(1, len(q["preguntas"]) + 1)})
+    for i, p in enumerate(q["preguntas"], 1):
+        if (i,) in hay:
+            p["_clip"] = clips.elegir(hay[(i,)], False)
+    clips.comprobar([f"{i}.mp4" for i, p in enumerate(q["preguntas"], 1) if p.get("escena") and not p.get("_clip")])
+
+
+def lista_de_clips(q, canal):
+    estilo = str((canal.get("ilustraciones") or {}).get("estilo") or "")
+    escenas = []
+    for i, p in enumerate(q["preguntas"], 1):
+        cat = canal["categorias"][p.get("categoria") or q["categoria"]]
+        if p.get("escena"):
+            escenas.append((str(i), 8, f"{p['escena']}. Ambiente: {cat.get('estilo', '')}", estilo,
+                            "si la pregunta dura más, el clip se repite"))
+    clips.escribir_lista(SALIDA / f"{q['_nombre']}_clips.txt", q["_nombre"], escenas)
+    _salida_robot(q["_nombre"], "lista")
+
+
+def _salida_robot(nombre, formato):
+    """Nombre del quiz para los pasos siguientes del robot (Telegram, Drive)."""
+    if _env("GITHUB_OUTPUT"):
+        with open(_env("GITHUB_OUTPUT"), "a") as f:
+            f.write(f"quiz={nombre}\nformato={formato}\n")
+
+
+class TarjetaClip:
+    """El clip de una pregunta dentro de su tarjeta. Solo hay uno abierto a la vez: el de la pregunta en pantalla."""
+
+    def __init__(self):
+        self.i, self.lector = None, None
+
+    def cuadro(self, i, clip, w, h):
+        if i != self.i:
+            if self.lector:
+                self.lector.cerrar()
+            self.i, self.lector = i, clips.Lector(clip, w, h, clip["duracion"], bucle=True)
+        return self.lector.siguiente()
+
+
 def imagenes(q, canal):
     sin = _env("SIN_VOZ") == "1"
     import ilustraciones
@@ -324,7 +369,9 @@ def imagenes(q, canal):
         cat = canal["categorias"][p.get("categoria") or q["categoria"]]
         img = None
         escena = str(p.get("escena") or "").strip()
-        if escena and not sin:
+        if p.get("_clip"):
+            img = clips.fotograma(p["_clip"])
+        elif escena and not sin:
             img, _ = ilustraciones.generar({"escena": f"{escena}. Ambiente: {' '.join(str(cat.get('estilo', '')).split())}"},
                                            canal)
         salida.append(img)
@@ -475,6 +522,7 @@ class Montador:
         self.n = n
         # Tarjetas de imagen ya recortadas y redondeadas (con margen para el zoom lento)
         self.tarjetas = []
+        self.tarjeta_clip = TarjetaClip()
         for i, img in enumerate(imgs):
             if img is None:
                 img = imagen_provisional(self.cat, self.col, i)
@@ -590,6 +638,9 @@ class Montador:
         """Ilustración con zoom lento (Ken Burns), redondeada."""
         img = self.tarjetas[i]
         w, h = X1 - X0, 520
+        clip = self.q["preguntas"][i].get("_clip")
+        if clip:
+            return redondear(self.tarjeta_clip.cuadro(i, clip, w, h), 34)
         z = 1.04 + 0.08 * min(1.0, t / 14)
         iw, ih = img.size
         # recorte con la proporción de la tarjeta
@@ -985,13 +1036,16 @@ def main():
     if "--drive" in sys.argv:
         return subir_drive(nombre)
     q = cargar_quiz(nombre, canal)
-    if q.get("publicado") and _env("REMONTAR") != "1":
+    if q.get("publicado") and _env("REMONTAR") != "1" and _env("LISTA_CLIPS") != "1":
         raise SystemExit(f"::error::{nombre} ya está publicado. Para montarlo otra vez, marca «Volver a montar».")
     if q.get("formato") == "largo":
         import quiz_largo
         return quiz_largo.montar_largo(q, canal)
     print(f"Quiz: {nombre} · {canal['categorias'][q['categoria']]['nombre']} · {len(q['preguntas'])} preguntas")
     SALIDA.mkdir(parents=True, exist_ok=True)
+    if _env("LISTA_CLIPS") == "1":
+        return lista_de_clips(q, canal)
+    asignar_clips(q)
     textos = [str(q.get("decir_gancho") or q.get("gancho") or "")]
     for i, p in enumerate(q["preguntas"]):
         textos += [frase_pregunta(p, i, len(q["preguntas"])), frase_respuesta(p), frase_dato(p)]
@@ -1008,10 +1062,7 @@ def main():
     (SALIDA / f"{nombre}.txt").write_text(texto_publicacion(q, canal), encoding="utf-8")
     if dur > 75:
         print(f"::warning::El Short dura {dur:.0f} s: es largo para un quiz. Quita una pregunta o acorta los datos.")
-    # Nombre del quiz para los pasos siguientes del robot (Telegram, Drive)
-    if _env("GITHUB_OUTPUT"):
-        with open(_env("GITHUB_OUTPUT"), "a") as f:
-            f.write(f"quiz={nombre}\nformato=short\n")
+    _salida_robot(nombre, "short")
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ Genera en salida/ un .mp4 y un .txt (texto para la publicación) por web. No pub
 import os
 import time
 
+import clips
 import guion_gta
 import video as video_gta
 from guiones_webs import AVISO_DEC, TEMAS, hoy, tema_de_hoy
@@ -53,6 +54,11 @@ for web in webs:
         print("  -", f)
     trabajos.append((web, tema, guion))
 
+# Los clips se traen antes de gastar voz: con «solo mis clips», si falta alguno, se para aquí
+temas = {"cuenta", "articulo"}.union(*TEMAS.values())
+propios = {web: clips.para_web(NOMBRES[web], tema.split("-")[0], temas, f"{web}-{hoy().isoformat()}")
+           for web, tema, _ in trabajos if MONTAJE != "clasico"}
+
 from motor_voz import crear_motor, decir_guion  # tarda en cargar: solo después de comprobar los datos
 
 inicio = time.time()
@@ -69,7 +75,7 @@ for web, tema, guion in trabajos:
         montador(guion["frases"], audios, voz.sr, guion["tema"], base + ".mp4", trozos)
     else:
         r = montar_escenas(guion["frases"], audios, voz.sr, guion["escenas"], ESTILOS[web], base + ".mp4", trozos,
-                           semilla=f"{web}-{hoy().isoformat()}")
+                           semilla=f"{web}-{hoy().isoformat()}", propios=propios[web])
         if r["creditos"]:
             with open(base + "_creditos_pexels.txt", "w", encoding="utf-8") as fh:
                 fh.write("Clips de Pexels (no hace falta citarlos, pero queda constancia):\n" + "\n".join(r["creditos"]) + "\n")

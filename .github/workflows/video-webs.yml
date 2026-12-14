@@ -52,6 +52,11 @@ on:
         type: choice
         options: ["", "mercados", "aportaciones", "ahorro", "cripto"]
         default: ""
+      mis_clips:
+        description: "Mis clips animados (los que subes a videos-cortos; ver CLIPS.md)"
+        type: choice
+        options: ["si, los que haya", "no", "solo mis clips"]
+        default: "si, los que haya"
       subir_youtube:
         description: "Subir también a YouTube (siempre en privado)"
         type: boolean
@@ -137,6 +142,8 @@ jobs:
           GEMINI_VOZ: ${{ github.event.inputs.voz_gemini }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_VOICE_ID: ${{ secrets.GEMINI_VOICE_ID }}
+          MIS_CLIPS: ${{ github.event.inputs.mis_clips }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
           MONTAJE: ${{ github.event.inputs.montaje }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

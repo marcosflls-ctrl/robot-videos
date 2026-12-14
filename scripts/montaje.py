@@ -24,6 +24,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import sonido
+from clips import Lector
 from pexels import buscar_clip
 from video import ANCHO, ALTO, FPS, _brillo, _degradado, _pegar, _rebote, _salida_suave, _texto
 
@@ -126,12 +127,15 @@ def _palabras(texto):
 # =====================================================================
 
 class Fondo:
-    """Fondo de un tramo: clip de Pexels (decodificado con ffmpeg) o animación propia."""
+    """Fondo de un tramo: clip de Marcos, clip de Pexels (decodificados con ffmpeg) o animación propia."""
 
     def __init__(self, clip, dur, estilo, variante, semilla):
         self.estilo, self.variante, self.proc, self.ultimo = estilo, variante, None, None
         self.rnd = random.Random(semilla)
-        if clip:
+        self.lector = Lector(clip, ANCHO, ALTO, dur) if clip and clip.get("partes") else None
+        if self.lector:
+            pass
+        elif clip:
             margen = max(0.0, clip["duracion"] - dur - 0.5)
             ini = self.rnd.uniform(0, margen) if margen > 0 else 0
             paneo = self.rnd.choice(["sin(t*0.5)", "-sin(t*0.5)", "(t/8)", "-(t/8)"])
@@ -170,6 +174,8 @@ class Fondo:
         return img
 
     def cuadro(self, t):
+        if self.lector:
+            return self.lector.siguiente().convert("RGBA")
         if self.proc:
             datos = self.proc.stdout.read(ANCHO * ALTO * 3)
             if len(datos) == ANCHO * ALTO * 3:
@@ -197,6 +203,8 @@ class Fondo:
         return img
 
     def cerrar(self):
+        if self.lector:
+            self.lector.cerrar()
         if self.proc:
             self.proc.stdout.close()
             self.proc.kill()
@@ -445,7 +453,9 @@ class Subtitulos:
 #  Montaje
 # =====================================================================
 
-def montar_escenas(frases, audios, sr, escenas, estilo, salida, trozos_voz=None, semilla="", consultas_extra=None):
+def montar_escenas(frases, audios, sr, escenas, estilo, salida, trozos_voz=None, semilla="", consultas_extra=None, propios=()):
+    """«propios»: clips de Marcos (clips.para_web). Van de fondo, uno por escena y sin cortes; si hay menos que
+    escenas, las demás se montan como siempre."""
     salida = Path(salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
     carpeta = Path(tempfile.mkdtemp())
@@ -463,8 +473,9 @@ def montar_escenas(frases, audios, sr, escenas, estilo, salida, trozos_voz=None,
         for txt, a, b in piezas:
             if ini + CORTE_MIN < a - 0.05 < fin - CORTE_MIN and a - cortes[-1] > CORTE_MIN:
                 cortes.append(a - 0.05)
+        propio = propios[i] if i < len(propios) else None
         bloques.append({"ini": ini, "fin": fin, "visual": esc.get("visual", {"tipo": "nada"}),
-                        "buscar": esc.get("buscar"), "cortes": cortes})
+                        "buscar": esc.get("buscar"), "cortes": [ini] if propio else cortes, "propio": propio})
     bloques.append({"ini": bloques[-1]["fin"], "fin": duracion, "visual": {"tipo": "cierre", "aviso": estilo.get("aviso")},
                     "buscar": (consultas_extra or [None])[0], "cortes": [bloques[-1]["fin"]]})
 
@@ -477,12 +488,13 @@ def montar_escenas(frases, audios, sr, escenas, estilo, salida, trozos_voz=None,
             consulta = b["buscar"]
             if isinstance(consulta, list):
                 consulta = consulta[k % len(consulta)]
-            clip = buscar_clip(consulta, semilla=f"{semilla}-{bi}-{k}") if consulta else None
+            clip = b.get("propio") or (buscar_clip(consulta, semilla=f"{semilla}-{bi}-{k}") if consulta else None)
             tramos.append({"ini": c0, "fin": c1, "bloque": bi, "corte": k > 0, "clip": clip,
                            "variante": variante})
             variante += 1
-    hay_pexels = any(t["clip"] for t in tramos)
-    print(f"Escenas: {len(bloques)} · cortes de fondo: {len(tramos)} · clips de Pexels: {sum(1 for t in tramos if t['clip'])}")
+    de_archivo = [t["clip"] for t in tramos if t["clip"] and not t["clip"].get("partes")]
+    print(f"Escenas: {len(bloques)} · cortes de fondo: {len(tramos)} · clips propios: {sum(1 for b in bloques if b.get('propio'))}"
+          f" · clips de Pexels: {len(de_archivo)}")
 
     # --- Audio: voz + whoosh en cada transición + golpe inicial + pop en las cifras + música
     efectos = [(0.0, sonido.golpe())]
@@ -540,7 +552,7 @@ def montar_escenas(frases, audios, sr, escenas, estilo, salida, trozos_voz=None,
         lienzo = fondo_actual.cuadro(t - tr["ini"])
         if tr["clip"] or estilo["nombre"] != "gta":
             lienzo.alpha_composite(leg)
-        con_tarjeta = bool(fotos) and b["visual"].get("tipo") != "cierre"
+        con_tarjeta = bool(fotos) and b["visual"].get("tipo") != "cierre" and not b.get("propio")
         if con_tarjeta:
             bi = tr["bloque"]
             if bi not in tarjetas:
@@ -597,6 +609,6 @@ def montar_escenas(frases, audios, sr, escenas, estilo, salida, trozos_voz=None,
     ffmpeg.stdin.close()
     if ffmpeg.wait() != 0:
         raise SystemExit("::error::ffmpeg no pudo montar el vídeo")
-    creditos = sorted({f"{tr['clip']['autor']} ({tr['clip']['url']})" for tr in tramos if tr["clip"]})
-    print(f"Vídeo listo: {salida} ({duracion:.1f} s){' · clips de Pexels' if hay_pexels else ' · fondos propios'}")
+    creditos = sorted({f"{c['autor']} ({c['url']})" for c in de_archivo})
+    print(f"Vídeo listo: {salida} ({duracion:.1f} s){' · clips de Pexels' if de_archivo else ' · fondos propios'}")
     return {"duracion": duracion, "creditos": creditos}
