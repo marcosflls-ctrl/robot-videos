@@ -65,6 +65,7 @@ class MontadorLargo:
         self.n = len(q["preguntas"])
         self.tarjetas = [(img if img is not None else Q.imagen_provisional(self.cats[i], self.col, i)).convert("RGB")
                          for i, img in enumerate(imgs)]
+        self.tarjeta_clip = Q.TarjetaClip()
         self.mascotas = {g: marca_quiz.mascota(440, canal["colores"], gesto=g) for g in ("feliz", "sorpresa", "guino", "pensando")}
         self.mini = {g: m.resize((190, 190), Image.LANCZOS) for g, m in self.mascotas.items()}
         self.chip_marca = chip(canal["marca"], F(self.ft["tit"], 34), rgba(self.col["tinta"], 220), rgba(self.col["acento"]), pad=26)
@@ -193,6 +194,9 @@ class MontadorLargo:
     def tarjeta(self, i, t):
         img = self.tarjetas[i]
         w, h = IX1 - IX0, IH
+        clip = self.q["preguntas"][i].get("_clip")
+        if clip:
+            return redondear(self.tarjeta_clip.cuadro(i, clip, w, h), 30)
         z = 1.04 + 0.08 * min(1.0, t / 16)
         iw, ih = img.size
         prop = w / h
@@ -529,6 +533,9 @@ def montar_largo(q, canal):
     ordenar(q)
     print(f"Quiz largo: {nombre} · {len(q['preguntas'])} preguntas")
     Q.SALIDA.mkdir(parents=True, exist_ok=True)
+    if Q._env("LISTA_CLIPS") == "1":  # después de ordenar: el número es el que se ve en pantalla
+        return Q.lista_de_clips(q, canal)
+    Q.asignar_clips(q)
     textos, plan = textos_largo(q, canal)
     sr, auds = Q.voces(textos, canal)
     imgs = Q.imagenes(q, canal)
@@ -543,6 +550,4 @@ def montar_largo(q, canal):
     (Q.SALIDA / f"{nombre}.txt").write_text(texto_publicacion(q, canal, bloques), encoding="utf-8")
     if video.stat().st_size > 45 * 1024 * 1024:
         copia_ligera(video, Q.SALIDA / f"{nombre}_movil.mp4", dur)
-    if Q._env("GITHUB_OUTPUT"):
-        with open(Q._env("GITHUB_OUTPUT"), "a") as f:
-            f.write(f"quiz={nombre}\nformato=largo\n")
+    Q._salida_robot(nombre, "largo")

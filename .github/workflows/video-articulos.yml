@@ -27,6 +27,11 @@ on:
       horas:
         description: "Artículos publicados en las últimas X horas"
         default: "26"
+      mis_clips:
+        description: "Mis clips animados (los que subes a videos-cortos; ver CLIPS.md)"
+        type: choice
+        options: ["si, los que haya", "no", "solo mis clips"]
+        default: "si, los que haya"
       subir_youtube:
         description: "Subir también a YouTube (siempre en privado)"
         type: boolean
@@ -69,6 +74,8 @@ jobs:
         env:
           WEBS: ${{ github.event_name == 'schedule' && 'gta' || ((github.event.inputs.webs == 'las tres' || github.event.inputs.webs == '') && 'gta,afdm,dec' || github.event.inputs.webs) }}
           VENTANA_HORAS: ${{ github.event.inputs.horas }}
+          MIS_CLIPS: ${{ github.event.inputs.mis_clips }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
           VOZ_MOTOR: gemini
           GEMINI_VOZ: ${{ github.event.inputs.voz_gemini }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

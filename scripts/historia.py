@@ -22,6 +22,8 @@ No publica nada.
 Variables:
     GUION         nombre del guion (sin .yaml)
     QUE           todo | largo | shorts | miniaturas (solo miniaturas y títulos, sin voz)
+                  | clips (solo la lista de clips que se pueden hacer; no gasta nada)
+    MIS_CLIPS     si | no | solo: usar los clips animados propios (ver clips.py y CLIPS.md)
     SIN_VOZ=1     prueba rápida sin voz (tiempos calculados a ojo)
     SHORTS        capítulos cuyos Shorts se montan, p. ej. «1,4» (vacío = todos los marcados)
     VOZ_HISTORIA  voz de Gemini (vacío = la del archivo del canal)
@@ -40,11 +42,12 @@ import soundfile as sf
 import yaml
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import clips
 import ilustraciones
 import personajes
 import imagenes
 import sonido
-from historia_visuales import FPS, Contexto, _grano, alfa_capa, crear_pieza, duotono, envolver, pegar, recortar_a, rebote, suave
+from historia_visuales import FPS, ClipPropio, Contexto, _grano, alfa_capa, crear_pieza, duotono, envolver, pegar, recortar_a, rebote, suave
 
 RAIZ = Path(__file__).resolve().parent.parent
 GUIONES = RAIZ / "guiones"
@@ -160,6 +163,78 @@ def todas_las_escenas(g):
 
 
 # =====================================================================
+#  Clips animados propios
+# =====================================================================
+
+def escenas_numeradas(g):
+    """[(nombre del clip, escena, capítulo o None)]: «gancho-01», «1.03», «short1-01», «cierre-01»."""
+    salida = [(f"gancho-{i:02d}", e, None) for i, e in enumerate(g.get("gancho") or [], 1)]
+    for c, cap in enumerate(g["capitulos"], 1):
+        salida += [(f"short{c}-{i:02d}", e, c) for i, e in enumerate(_lista(cap.get("gancho_short")), 1)]
+        salida += [(f"{c}.{i:02d}", e, c) for i, e in enumerate(cap["escenas"], 1)]
+    return salida + [(f"cierre-{i:02d}", e, None) for i, e in enumerate(g.get("cierre") or [], 1)]
+
+
+def capitulos_elegidos():
+    """SHORTS="1,4": solo los Shorts de esos capítulos (vacío = todos los marcados con short: true)."""
+    return {int(x) for x in (os.environ.get("SHORTS") or "").replace(" ", "").split(",") if x.isdigit()}
+
+
+def se_montan(g, que):
+    """Las escenas numeradas que pueden salir en lo que se va a montar."""
+    elegidos = capitulos_elegidos()
+    for nombre, e, c in escenas_numeradas(g):
+        cap = g["capitulos"][c - 1] if c else None
+        en_largo = que in ("todo", "largo") and not nombre.startswith("short")
+        en_short = (que in ("todo", "shorts") and cap is not None and cap.get("short", True)
+                    and (not elegidos or c in elegidos)
+                    and (nombre.startswith("short") or e.get("en_short")
+                         or not any(x.get("en_short") for x in cap["escenas"])))
+        if en_largo or en_short:
+            yield nombre, e
+
+
+def asignar_clips(g, canal, que):
+    """Pone a cada escena su clip, si lo hay. Dos dibujos con la misma «escena» comparten clip."""
+    numeradas = escenas_numeradas(g)
+    hay = clips.por_escena(clips.traer(g["_nombre"]), {clips.numero(n) for n, _, _ in numeradas})
+    por_dibujo = {}
+    for n, e, _ in numeradas:
+        if clips.numero(n) in hay:
+            e["_clip"] = hay[clips.numero(n)]
+            if e.get("tipo") == "ilustracion":
+                por_dibujo.setdefault(str(e["escena"]), e["_clip"])
+    for _, e, _ in numeradas:
+        if e.get("tipo") == "ilustracion" and "_clip" not in e and str(e["escena"]) in por_dibujo:
+            e["_clip"] = por_dibujo[str(e["escena"])]
+        if e.get("_clip"):
+            e["_img"] = clips.fotograma(clips.elegir(e["_clip"], False))
+            e["_credito"] = str((canal.get("ilustraciones") or {}).get("credito") or "Ilustración")
+    if que != "miniaturas":
+        clips.comprobar([f"{n}.mp4" for n, e in se_montan(g, que) if e.get("tipo") == "ilustracion" and not e.get("_clip")])
+
+
+def lista_de_clips(g, canal):
+    """El archivo con lo que hay que pegar en Gemini o Flow para cada dibujo del guion."""
+    v = float(canal.get("velocidad_voz") or 1.0)
+    estilo = str((canal.get("ilustraciones") or {}).get("estilo") or "")
+    escenas, vistos = [], {}
+    for n, e, _ in escenas_numeradas(g):
+        if e.get("tipo") != "ilustracion":
+            continue
+        seg = len(str(e["voz"]).split()) / 2.5 / v + ANTES_VOZ + DESPUES_VOZ + float(e.get("pausa", 0) or 0)
+        texto = str(e["escena"])
+        if texto in vistos:
+            escenas.append((n, seg, "", "", f"no hace falta: usa el mismo que {vistos[texto]}"))
+            continue
+        vistos[texto] = n
+        quienes = [(g.get("personajes") or {}).get(str(p)) or {} for p in _lista(e.get("personajes")) if str(p) != "presentador"]
+        rasgos = " ".join(f"{p.get('nombre')}: {p.get('rasgos')}." for p in quienes if p.get("rasgos"))
+        escenas.append((n, seg, f"{texto} {rasgos}", estilo, ""))
+    clips.escribir_lista(SALIDA / f"{g['_nombre']}_clips.txt", g["_nombre"], escenas, vertical=True)
+
+
+# =====================================================================
 #  Imágenes (Wikimedia Commons o carpeta propia)
 # =====================================================================
 
@@ -253,6 +328,8 @@ def preparar_primera_imagen(g, canal):
     """Solo la primera imagen del vídeo (para las miniaturas que no traen la suya)."""
     asignar_presentador(g, canal)
     for e, _ in todas_las_escenas(g):
+        if e.get("_clip"):
+            return  # su fotograma ya sirve de imagen
         if e.get("tipo") == "ilustracion" and e.get("personajes"):
             continue  # esta se dibuja con las fichas de los personajes como referencia: no se pide suelta
         if e.get("tipo") == "ilustracion":
@@ -344,6 +421,9 @@ def preparar_imagenes(g, canal):
     hay = 0
     preparar_personajes(g, canal)
     for e, _ in todas_las_escenas(g):
+        if e.get("_clip"):  # con un clip propio no se pide ninguna imagen
+            hay += 1
+            continue
         quienes = [str(n) for n in _lista(e.get("personajes")) if str(n) in g["_fichas"]]
         if e.get("tipo") == "ilustracion" and quienes:
             # Personajes que tienen que salir iguales: se manda su ficha como referencia
@@ -892,11 +972,12 @@ def colocar_presentador(bloques, vertical=False):
             continue
         e = b["escena"]
         quien = e.get("_presentador")
-        es_dibujo = e.get("tipo") in ("ilustracion", "foto") or bool(e.get("imagen") or e.get("buscar_imagen"))
+        es_dibujo = (e.get("tipo") in ("ilustracion", "foto") or bool(e.get("imagen") or e.get("buscar_imagen"))
+                     or bool(e.get("_clip")))
         junto = False
         if quien and es_dibujo:
             junto = (e.get("tipo") == "ilustracion" and e.get("diseno", "completa") == "completa"
-                     and e.get("_img") is not None and not (vertical and e.get("recorrer"))
+                     and e.get("_img") is not None and not e.get("_clip") and not (vertical and e.get("recorrer"))
                      and personajes.lado_despejado(e["_img"], quien[1]))
             if not junto:
                 print(f"   El presentador no cabe en «{str(e.get('voz'))[:45]}…»: sale en el siguiente gráfico")
@@ -1047,7 +1128,7 @@ def montar(g, canal, bloques, sr, geo, salida, subtitulos=False):
             if b["tipo"] == "escena":
                 e = b["escena"]
                 clip = None
-                if e.get("tipo") == "archivo" and e.get("buscar"):
+                if e.get("tipo") == "archivo" and e.get("buscar") and not e.get("_clip"):
                     clip = buscar_clip(str(e["buscar"]), semilla=f"{g['_nombre']}-{bi}", minimo_seg=4,
                                        orientacion="portrait" if vertical else "landscape")
                     if clip:
@@ -1055,7 +1136,12 @@ def montar(g, canal, bloques, sr, geo, salida, subtitulos=False):
                 ctx.semilla = f"{g['_nombre']}-{bi}"
                 quien, junto = b.get("pres") or (None, False)
                 e["_hueco"] = quien[1] if junto else None
-                pieza = crear_pieza(e, ctx, b["fin"] - b["ini"], imagen=e.get("_img"), credito=e.get("_credito", ""), clip=clip)
+                if e.get("_clip"):
+                    pieza = ClipPropio(e, ctx, b["fin"] - b["ini"], clips.elegir(e["_clip"], vertical), e["_img"],
+                                       e.get("_credito", ""))
+                else:
+                    pieza = crear_pieza(e, ctx, b["fin"] - b["ini"], imagen=e.get("_img"), credito=e.get("_credito", ""),
+                                        clip=clip)
                 capa_pres = None
                 apartar = None
                 if quien:
@@ -1186,7 +1272,7 @@ def descripcion(g, bloques, clips):
         lineas.append("Imágenes:")
         lineas += creditos
         lineas.append("")
-    if any(e.get("tipo") == "ilustracion" and e.get("_img") is not None for e, _ in todas_las_escenas(g)):
+    if any((e.get("tipo") == "ilustracion" or e.get("_clip")) and e.get("_img") is not None for e, _ in todas_las_escenas(g)):
         lineas.append("Las ilustraciones son recreaciones generadas con inteligencia artificial, no imágenes de la época.")
     if clips:
         lineas.append("Clips de archivo de Pixabay / Pexels (licencia libre).")
@@ -1370,7 +1456,7 @@ def main():
     nombre = (os.environ.get("GUION") or "ejemplo").strip()
     que = (os.environ.get("QUE") or "todo").strip()
     g = cargar_guion(nombre)
-    if g.get("publicado") and que != "miniaturas" and (os.environ.get("REMONTAR") or "").strip() != "1":
+    if g.get("publicado") and que not in ("miniaturas", "clips") and (os.environ.get("REMONTAR") or "").strip() != "1":
         raise SystemExit(
             f"::error::El guion «{nombre}» tiene «publicado: true»: ese vídeo ya está en YouTube y no se vuelve a montar "
             "(evita gastar en imágenes y voz por error). Si de verdad quieres rehacerlo, lanza el robot otra vez "
@@ -1379,6 +1465,9 @@ def main():
     print(f"Canal: {canal['marca']}")
     SALIDA.mkdir(exist_ok=True)
     inicio = time.time()
+    if que == "clips":
+        return lista_de_clips(g, canal)
+    asignar_clips(g, canal, que)
     if que == "miniaturas":  # solo miniaturas y títulos: sin voz y sin montar vídeo (casi gratis)
         preparar_miniaturas(g, canal)
         if any(m.get("_img") is None and m.get("_cartel") is None for m in variantes_miniatura(g)):
@@ -1400,8 +1489,7 @@ def main():
         copia_ligera(SALIDA / f"{nombre}_largo.mp4", SALIDA / f"{nombre}_largo_movil.mp4", r["duracion"])
 
     if que in ("todo", "shorts"):
-        # SHORTS="1,4": montar solo los Shorts de esos capítulos (vacío = todos los marcados con short: true)
-        elegidos = {int(x) for x in (os.environ.get("SHORTS") or "").replace(" ", "").split(",") if x.isdigit()}
+        elegidos = capitulos_elegidos()
         for c, cap in enumerate(g["capitulos"]):
             if not cap.get("short", True) or (elegidos and c + 1 not in elegidos):
                 continue

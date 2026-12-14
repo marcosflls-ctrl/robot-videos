@@ -50,7 +50,7 @@ Da servicio a dos grupos de vídeos:
   - **Webs:** `guion_gta.py` y `guiones_webs.py` (guiones), `articulos.py` (resume el último artículo),
     `montaje.py` (montaje por escenas), `video.py` y `video_datos.py` (montaje clásico).
   - **Comunes:** `motor_voz.py`, `motor_gemini.py`, `voz_tandas.py` (voz), `sonido.py` (música y efectos por código),
-    `pexels.py` (clips de Pexels o Pixabay), `tiempos_palabras.py` (subtítulos), `numeros.py` (cifras a palabras).
+    `pexels.py` (clips de Pexels o Pixabay), `clips.py` (clips animados propios de Marcos, ver `CLIPS.md`), `tiempos_palabras.py` (subtítulos), `numeros.py` (cifras a palabras).
   - **Entrega:** `subir_youtube.py` (siempre en privado), `subir_drive.py`.
 - `canal_*.yaml`: identidad de cada canal (nombre, voz, colores, fuentes, estilo de las ilustraciones, presentador).
 - `guiones/`: un `.yaml` por vídeo largo. **Antes de escribir o cambiar uno, leer `guiones/LEEME.md`.**
@@ -100,6 +100,9 @@ Sin clave también se usan Wikimedia Commons (fotos con licencia libre) y el RSS
 
 ## Cosas que conviene saber
 
+- **Clips propios** (`CLIPS.md`): Marcos los sube a las Releases de `videos-cortos`, una por vídeo y con su nombre. Sirven
+  para largos, Shorts, quiz y webs. `MIS_CLIPS` = `si` (los que haya), `no` o `solo` (no genera ninguna imagen).
+  El nombre del archivo es el número de la escena: si se añaden o mueven escenas en un guion, los números cambian.
 - **«Prueba rápida sin voz» no siempre es gratis en el vídeo largo:** quita la voz, pero las ilustraciones, el
   presentador y las miniaturas que no estén en la caché se generan y se pagan. En el quiz sí es gratis.
 - **La caché ahorra dinero.** La clave de cada imagen sale de su descripción, el estilo del canal, el modelo y el tamaño.

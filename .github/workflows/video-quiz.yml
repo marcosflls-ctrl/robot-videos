@@ -29,6 +29,15 @@ on:
         description: "Prueba rápida sin voz ni imágenes (gratis): solo para ver el montaje"
         type: boolean
         default: false
+      mis_clips:
+        description: "Mis clips animados (los que subes a videos-cortos; ver CLIPS.md)"
+        type: choice
+        options: ["si, los que haya", "no", "solo mis clips (no genera imágenes)"]
+        default: "si, los que haya"
+      lista_clips:
+        description: "Solo la lista de clips para hacer en Gemini o Flow (gratis, no monta el vídeo)"
+        type: boolean
+        default: false
       remontar:
         description: "Volver a montar un quiz ya publicado (gasta voz e imágenes otra vez)"
         type: boolean
@@ -76,13 +85,16 @@ jobs:
           VOZ_QUIZ: ${{ github.event.inputs.voz }}
           VELOCIDAD_VOZ: ${{ github.event.inputs.velocidad }}
           SIN_VOZ: ${{ github.event.inputs.sin_voz == 'true' && '1' || '' }}
+          MIS_CLIPS: ${{ github.event.inputs.mis_clips }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
+          LISTA_CLIPS: ${{ github.event.inputs.lista_clips == 'true' && '1' || '' }}
           REMONTAR: ${{ github.event.inputs.remontar == 'true' && '1' || '' }}
           VOZ_MOTOR: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Europe/Madrid
         working-directory: scripts
         run: |
-          if [ -z "$SIN_VOZ" ] && [ -z "$GEMINI_API_KEY" ]; then
+          if [ -z "$SIN_VOZ" ] && [ -z "$LISTA_CLIPS" ] && [ -z "$GEMINI_API_KEY" ]; then
             echo "::error::Falta la clave GEMINI_API_KEY para la voz. Mira el README."
             exit 1
           fi
@@ -133,7 +145,9 @@ jobs:
           comprobar() {
             if echo "$1" | grep -q '"ok":true'; then echo "Enviado: $2"; else echo "::warning::Telegram no aceptó $2: $(echo "$1" | cut -c1-200)"; fi
           }
-          if [ "$FORMATO" = "largo" ]; then
+          if [ "$FORMATO" = "lista" ]; then
+            comprobar "$(curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F document=@"${QUIZ}_clips.txt" "$API/sendDocument")" "${QUIZ}_clips.txt"
+          elif [ "$FORMATO" = "largo" ]; then
             [ -f "${QUIZ}_miniatura.png" ] && comprobar "$(curl -s -F chat_id="$TELEGRAM_CHAT_ID" -F photo=@"${QUIZ}_miniatura.png" \
               -F caption="Miniatura del vídeo largo" "$API/sendPhoto")" "miniatura"
             v="${QUIZ}_movil.mp4"; [ -f "$v" ] || v="${QUIZ}.mp4"

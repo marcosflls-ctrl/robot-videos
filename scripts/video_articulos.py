@@ -7,8 +7,9 @@ Genera en salida/ un .mp4 y un .txt por web. No publica nada.
 import os
 import time
 
+import clips
 from articulos import guion_de_articulo, ultimo_articulo
-from guiones_webs import AVISO_DEC, hoy
+from guiones_webs import AVISO_DEC, TEMAS, hoy
 from montaje import ESTILO_AFDM, ESTILO_DEC, ESTILO_GTA, montar_escenas
 
 ESTILOS = {"gta": ESTILO_GTA, "afdm": ESTILO_AFDM, "dec": dict(ESTILO_DEC, aviso=AVISO_DEC)}
@@ -35,6 +36,10 @@ if not trabajos:
     print("Hoy no hay artículos nuevos: no hay segunda tanda.")
     raise SystemExit(0)
 
+# Los clips se traen antes de gastar voz: con «solo mis clips», si falta alguno, se para aquí
+temas = {"cuenta", "articulo"}.union(*TEMAS.values())
+propios = {web: clips.para_web(NOMBRES[web], "articulo", temas, f"{web}-art-{hoy().isoformat()}") for web, _ in trabajos}
+
 from motor_voz import crear_motor, decir_guion
 
 inicio = time.time()
@@ -44,7 +49,7 @@ for web, guion in trabajos:
     audios, trozos = decir_guion(voz, guion["frases"])
     base = f"{SALIDA}/{NOMBRES[web]}_{hoy().isoformat()}_articulo"
     montar_escenas(guion["frases"], audios, voz.sr, guion["escenas"], ESTILOS[web], base + ".mp4", trozos,
-                   semilla=f"{web}-art-{hoy().isoformat()}")
+                   semilla=f"{web}-art-{hoy().isoformat()}", propios=propios[web])
     with open(base + ".txt", "w", encoding="utf-8") as fh:
         fh.write(guion["texto"] + "\n")
 print(f"Listo en {round(time.time() - inicio)} s")

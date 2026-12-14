@@ -2,6 +2,7 @@ salida/
 __pycache__/
 datos/
 clips/
+clips_propios/
 modelo_es_es/
 privado/
 cache_voz/

@@ -18,6 +18,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+from clips import Lector
+
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTES = RAIZ / "fuentes"
 MAPAS = RAIZ / "mapas"
@@ -1627,6 +1629,26 @@ class Esquema(Pieza):
                 for k, l in enumerate(ls):
                     d.text((self.W / 2, y + k * tam * 1.3), l, font=f, fill=ctx.c("acento", int(255 * q)), anchor="ma")
         return img
+
+
+# =====================================================================
+#  Clip animado propio (ver CLIPS.md)
+# =====================================================================
+
+class ClipPropio(Foto):
+    """Un clip de Marcos a pantalla completa, con los mismos rótulos y velo que una ilustración."""
+
+    def __init__(self, d, ctx, dur, clip, imagen, credito=""):
+        d = {**d, "diseno": "completa", "color": True, "recorrer": ctx.vertical, "encajar": False, "_hueco": None}
+        super().__init__(d, ctx, dur, imagen=imagen, credito=credito)
+        # En los Shorts, un clip horizontal se recorta por donde está lo importante
+        self.lector = Lector(clip, self.W, self.H, dur, foco=self.clave if self.recorre else 0.5)
+
+    def _camara(self, t, bw, bh):
+        return self.lector.siguiente().convert("RGBA")
+
+    def cerrar(self):
+        self.lector.cerrar()
 
 
 # =====================================================================

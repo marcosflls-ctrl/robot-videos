@@ -70,6 +70,10 @@ fuentes: ["enlaces para comprobar las respuestas"]
 publicado: false                 # ponlo a true cuando lo subas: así el robot no lo vuelve a montar
 ```
 
+## Clips animados propios
+
+Se puede usar un clip hecho por ti en vez de la ilustración de cada pregunta. Paso a paso en [CLIPS.md](../CLIPS.md).
+
 ## Normas
 
 - **Cada respuesta, comprobada** en una fuente fiable (enciclopedia, organismo oficial, museo) y apuntada en
