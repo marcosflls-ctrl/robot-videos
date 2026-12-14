@@ -36,6 +36,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CANALES = {
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
+    "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
     "historia_alternativa": {"voz": "Orus", "estilo": ESTILO_2D, "velocidad": 1.15},
 }
 PALABRAS_POR_SEGUNDO_AVISO = 3.3   # más rápido que esto se entiende mal en un Short
