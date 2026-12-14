@@ -112,7 +112,8 @@ class MotorVozGemini:
         return (np.frombuffer(bruto, dtype="<i2").astype(np.float32) / 32768.0)
 
     def decir(self, texto_pantalla: str) -> np.ndarray:
-        dicho = a_voz(texto_pantalla, GLOSARIO_GEMINI)
+        # En inglés se lee el texto tal cual (a_voz pasa las cifras a palabras en español)
+        dicho = texto_pantalla if (os.environ.get("IDIOMA") or "es") == "en" else a_voz(texto_pantalla, GLOSARIO_GEMINI)
         print("  ·", dicho)
         wav = self._audio(self._pedir(dicho))
         # Quita silencio al principio y al final
