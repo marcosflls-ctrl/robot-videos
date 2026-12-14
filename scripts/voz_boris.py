@@ -8,7 +8,8 @@ Pegas el guion y eliges el canal; el robot devuelve una carpeta lista para copia
 Así el ordenador de Marcos no necesita instalar ningún reconocedor de voz: los tiempos salen de aquí.
 
 Variables:
-    CANAL           historia | medioambiente | historia_alternativa
+    CANAL           historia | medioambiente | historia_alternativa | misterios
+                    (en inglés: historia_alternativa_en | misterios_en)
     TITULO          título del vídeo (solo para el nombre de la carpeta)
     GUION           texto del guion
     VELOCIDAD       vacío o «canal» = la del canal; si no, un número (1.1 = un 10 % más rápida)
@@ -33,11 +34,18 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 # Lo que cada canal pide a la voz. «historia_alternativa» es el canal «¿Qué habría pasado si…?»,
 # que ya usaba Orus con el robot «Voz para vídeo animado 2D».
+ESTILO_EN_2D = ("Narrator of animated history videos in natural American English: warm, cinematic and suspenseful, "
+                "with clear pauses between sentences and energy on the key facts.")
+ESTILO_EN_MISTERIO = ("Narrator of a true crime and mystery documentary in natural American English: deep, close and calm voice, "
+                      "unhurried pace, a little suspense on the key facts, never theatrical.")
 CANALES = {
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
     "historia_alternativa": {"voz": "Orus", "estilo": ESTILO_2D, "velocidad": 1.15},
+    # Versiones en inglés (canales aparte). La voz lee el texto tal cual: las cifras no se pasan a palabras en español.
+    "historia_alternativa_en": {"voz": "Orus", "estilo": ESTILO_EN_2D, "velocidad": 1.15, "idioma": "en"},
+    "misterios_en": {"voz": "Orus", "estilo": ESTILO_EN_MISTERIO, "velocidad": 1.1, "idioma": "en"},
 }
 PALABRAS_POR_SEGUNDO_AVISO = 3.3   # más rápido que esto se entiende mal en un Short
 
@@ -80,6 +88,7 @@ def main():
     if not 0.8 <= velocidad <= 1.3:
         raise SystemExit("::error::La velocidad tiene que estar entre 0.8 y 1.3.")
 
+    os.environ["IDIOMA"] = ajustes.get("idioma", "es")
     os.environ["GEMINI_VOZ"] = ajustes["voz"]
     if ajustes.get("estilo"):
         os.environ["GEMINI_ESTILO"] = ajustes["estilo"]

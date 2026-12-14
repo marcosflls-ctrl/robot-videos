@@ -41,7 +41,7 @@ def _reconocidas(wav, sr):
     if sr != 16000:
         x = np.linspace(0, 1, len(wav))
         wav = np.interp(np.linspace(0, 1, int(len(wav) * 16000 / sr)), x, wav)
-    segs, _ = _modelo().transcribe(wav.astype(np.float32), language="es", word_timestamps=True, beam_size=1,
+    segs, _ = _modelo().transcribe(wav.astype(np.float32), language=(os.environ.get("IDIOMA") or "es"), word_timestamps=True, beam_size=1,
                                    condition_on_previous_text=False)
     return [(_norm(w.word), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if _norm(w.word)]
 
