@@ -10,6 +10,7 @@ Así el ordenador de Marcos no necesita instalar ningún reconocedor de voz: los
 Variables:
     CANAL           historia | medioambiente | historia_alternativa | misterios
                     (en inglés: historia_alternativa_en | misterios_en)
+                    serie tétrica «El Otro Futuro» del mismo canal: otro_futuro | otro_futuro_en
     TITULO          título del vídeo (solo para el nombre de la carpeta)
     GUION           texto del guion
     VELOCIDAD       vacío o «canal» = la del canal; si no, un número (1.1 = un 10 % más rápida)
@@ -38,6 +39,11 @@ ESTILO_EN_2D = ("Narrator of animated history videos in natural American English
                 "with clear pauses between sentences and energy on the key facts.")
 ESTILO_EN_MISTERIO = ("Narrator of a true crime and mystery documentary in natural American English: deep, close and calm voice, "
                       "unhurried pace, a little suspense on the key facts, never theatrical.")
+# Serie «El Otro Futuro» (dentro de El Otro Pasado): misma voz Orus, pero oscura y pausada, de historia de miedo.
+ESTILO_OSCURO = ("Narrador de historias de miedo en español de España: voz grave, baja y cercana, como si contara un secreto de noche. "
+                 "Ritmo pausado, silencios breves antes de lo inquietante y la primera frase dicha despacio, con tensión. Nunca exagerado.")
+ESTILO_EN_OSCURO = ("Narrator of a dark sci-fi horror story in natural American English: low, close and quiet voice, as if telling a secret at night. "
+                    "Unhurried pace, short silences before the unsettling parts, and the first sentence said slowly, with tension. Never theatrical.")
 CANALES = {
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
@@ -46,6 +52,8 @@ CANALES = {
     # Versiones en inglés (canales aparte). La voz lee el texto tal cual: las cifras no se pasan a palabras en español.
     "historia_alternativa_en": {"voz": "Orus", "estilo": ESTILO_EN_2D, "velocidad": 1.15, "idioma": "en"},
     "misterios_en": {"voz": "Orus", "estilo": ESTILO_EN_MISTERIO, "velocidad": 1.1, "idioma": "en"},
+    "otro_futuro": {"voz": "Orus", "estilo": ESTILO_OSCURO, "velocidad": 1.1},
+    "otro_futuro_en": {"voz": "Orus", "estilo": ESTILO_EN_OSCURO, "velocidad": 1.1, "idioma": "en"},
 }
 PALABRAS_POR_SEGUNDO_AVISO = 3.3   # más rápido que esto se entiende mal en un Short
 
