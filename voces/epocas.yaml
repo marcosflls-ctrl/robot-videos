@@ -1,0 +1,31 @@
+# Frases de los personajes del vídeo «Cada mañana despiertas en una época distinta» (canal El Otro Pasado).
+# El narrador va aparte (robot «Voz para Short de Boris 3D»). Aquí cada frase lleva su voz de Gemini
+# y cómo debe sonar. Si «voz» es una lista, la frase se graba con cada voz (para grupos: se mezclan luego).
+titulo: Epocas personajes
+lineas:
+  - {toma: 15,  personaje: abuela,      voz: Gacrux,     como: "abuela mayor, ofendida pero con cariño", texto: "¡Que es verdad, hijo!"}
+  - {toma: 5,   personaje: romano,      voz: Puck,       como: "hombre asustado que grita con la voz quebrada", texto: "¡¿Un fantasma?!"}
+  - {toma: 22,  personaje: romanos,     voz: [Charon, Iapetus, Algenib], como: "murmullo de gente haciendo una reverencia", texto: "¡Ave! ¡Ave!"}
+  - {toma: 30,  personaje: emperador,   voz: Algieba,    como: "emperador furioso, despacio y solemne", texto: "¿Quién se atreve a vestir de oro?"}
+  - {toma: 33,  personaje: emperador,   voz: Algieba,    como: "emperador hipnotizado, emocionado como un niño", texto: "Otra vez. ¡Otra vez!"}
+  - {toma: 44,  personaje: gladiador,   voz: Algenib,    como: "gladiador enorme hablando tierno a un león pequeño", texto: "¿Tú también estás cansado?"}
+  - {toma: 62,  personaje: capataz,     voz: Charon,     como: "capataz mandón de obra", texto: "¡Trineo nuevo! ¡A tirar!"}
+  - {toma: 67,  personaje: capataz,     voz: Charon,     como: "capataz arrodillado, temblando de miedo", texto: "¡El dios del sol!"}
+  - {toma: 71,  personaje: sacerdote,   voz: Iapetus,    como: "sacerdote muy educado y ceremonioso", texto: "Oh, gran dios… ¿podrías hacer llover?"}
+  - {toma: 84,  personaje: caballero,   voz: Alnilam,    como: "caballero medieval acusando, firme", texto: "¡Brujería!"}
+  - {toma: 88,  personaje: juez,        voz: Rasalgethi, como: "juez viejo e incrédulo, voz un poco nasal", texto: "¿Sabes… leer?"}
+  - {toma: 93,  personaje: rey,         voz: Schedar,    como: "rey escandalizado", texto: "¿Lavarme las manos? ¿Yo?"}
+  - {toma: 112, personaje: vikingo,     voz: Fenrir,     como: "jefe vikingo gritando con todas sus fuerzas", texto: "¡SOL PEQUEÑO!"}
+  - {toma: 120, personaje: vikingo,     voz: Fenrir,     como: "jefe vikingo señalando el horizonte, decidido", texto: "¡Rumbo al oeste!"}
+  - {toma: 126, personaje: vikingos,    voz: [Fenrir, Algenib, Charon], como: "vikingos cantando desafinados y riéndose", texto: "¡Sol pequeño, sol pequeño!"}
+  - {toma: 166, personaje: bisabuelo,   voz: Enceladus,  como: "tendero amable de los años sesenta, con media sonrisa", texto: "Toma, chaval, que vas descalzo."}
+  - {toma: 158, personaje: abuela_nina, voz: Leda,       como: "niña de diez años llorando y llamando a su perro", texto: "¡Botón! ¡Botón!"}
+  - {toma: 172, personaje: abuela_nina, voz: Leda,       como: "niña de diez años riéndose", texto: "Qué nombre más raro."}
+  - {toma: 178, personaje: astronauta,  voz: Achird,     como: "astronauta hablando por radio, perplejo", texto: "Control… tenemos compañía."}
+  - {toma: 190, personaje: ciudadano,   voz: Umbriel,    como: "hombre del futuro susurrando con envidia", texto: "¿Respiras gratis?"}
+  - {toma: 193, personaje: nina_futuro, voz: Despina,    como: "niña pequeña preguntando bajito", texto: "¿Cómo es el cielo?"}
+  - {toma: 196, personaje: robot,       voz: Kore,       como: "profesor robot, voz monótona y mecánica", texto: "Borrando… Error. Error."}
+  - {toma: 197, personaje: guardia,     voz: Sadaltager, como: "guardia hablando por megáfono, seco", texto: "¡Alto! Respiración sin contador."}
+  - {toma: 212, personaje: madre,       voz: Aoede,      como: "madre agachada, extrañada", texto: "¿Esto es… una huella?"}
+  - {toma: 217, personaje: padre,       voz: Iapetus,    como: "padre resignado", texto: "Vale. Pero lo sacas tú."}
+  - {toma: 221, personaje: abuela,      voz: Gacrux,     como: "abuela emocionada", texto: "Lo sé, cariño."}

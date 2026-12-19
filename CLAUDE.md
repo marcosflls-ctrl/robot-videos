@@ -33,6 +33,7 @@ Da servicio a dos grupos de vídeos:
 | Vídeo largo (historia y misterios) | `video-historia.yml` | a mano | `historia.py` | Telegram y Drive |
 | Voz para vídeo animado 2D | `voz-guion.yml` | a mano | `voz_guion.py` | Telegram |
 | Voz para Short de Boris 3D | `voz-boris.yml` | a mano | `voz_boris.py` | Telegram (.zip para la skill Boris 3D) |
+| Voces de personajes | `voz-personajes.yml` | a mano | `voz_personajes.py` (frases en `voces/`) | Telegram (.zip con una frase por archivo) |
 | Vídeo GTA (motor nuevo) | `video-gta-lienzo.yml` | a mano | `video_lienzo.py` + `remotion/` | Telegram |
 | Vídeo GTA (prueba) | `video-gta.yml` | a mano | `video_gta.py` | Telegram |
 | Vídeo de física (prueba) | `video-fisica.yml` | a mano | `video_fisica.py` | Telegram |

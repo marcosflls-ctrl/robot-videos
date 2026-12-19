@@ -1,0 +1,72 @@
+# Voces de los personajes de un vídeo largo: frases cortas, cada una con su voz de Gemini.
+# Las frases están en la carpeta voces/ (un .yaml por vídeo). El robot las graba y te manda un .zip por Telegram.
+# NO publica nada. Gasta cupo de la voz de Gemini: una petición por frase y voz
+# («muestra» = una por voz, para escucharlas antes de grabarlo todo).
+# Se lanza a mano: pestaña "Actions" -> "Voces de personajes" -> "Run workflow".
+
+name: Voces de personajes
+
+on:
+  workflow_dispatch:
+    inputs:
+      archivo:
+        description: "Archivo de frases de la carpeta voces/ (sin .yaml)"
+        type: string
+        default: "epocas"
+      modo:
+        description: "«muestra» = una frase por voz para escucharlas · «todas» = todas las frases"
+        type: choice
+        options: ["muestra", "todas"]
+        default: "muestra"
+
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar programas del sistema
+        timeout-minutes: 5
+        run: |
+          if ! which ffmpeg; then
+            pip install --quiet imageio-ffmpeg
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+      - name: Instalar librerías
+        run: pip install --quiet numpy soundfile num2words pyyaml
+      - name: Grabar las frases
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ARCHIVO: ${{ github.event.inputs.archivo }}
+          MODO: ${{ github.event.inputs.modo }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Falta la clave GEMINI_API_KEY. Mira el README."
+            exit 1
+          fi
+          python scripts/voz_personajes.py
+          N=$(cat nombre.txt)
+          echo "NOMBRE=$N" >> "$GITHUB_ENV"
+          echo "CUANTAS=$(cat cuantas.txt)" >> "$GITHUB_ENV"
+          (cd salida && zip -qr "../voces-$N.zip" "$N")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voces-${{ env.NOMBRE }}
+          path: salida/
+      - name: Mandarlo por Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram no está configurado: descarga los archivos en el apartado 'Artifacts' de esta ejecución."
+            exit 0
+          fi
+          API="https://api.telegram.org/bot${TELEGRAM_TOKEN}"
+          curl -s -o /dev/null -F chat_id="$TELEGRAM_CHAT_ID" -F document=@"voces-${NOMBRE}.zip" \
+            -F caption="🎭 Voces de personajes (${CUANTAS} frases, modo ${{ github.event.inputs.modo }})." \
+            "$API/sendDocument"
+          echo "Enviado: voces-${NOMBRE}.zip"
