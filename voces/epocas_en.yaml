@@ -1,0 +1,30 @@
+# Character lines in English for «Every morning you wake up in a different era» (The Other Past).
+# Same voices as voces/epocas.yaml; the narrator is recorded separately.
+titulo: Epocas personajes EN
+lineas:
+  - {toma: 15,  personaje: abuela,      voz: Gacrux,     como: "elderly grandmother, offended but loving", texto: "It's true, sweetheart!"}
+  - {toma: 5,   personaje: romano,      voz: Puck,       como: "frightened man shouting, voice cracking", texto: "A ghost?!"}
+  - {toma: 22,  personaje: romanos,     voz: [Charon, Iapetus, Algenib], como: "crowd murmuring while bowing", texto: "Ave! Ave!"}
+  - {toma: 30,  personaje: emperador,   voz: Algieba,    como: "furious emperor, slow and solemn", texto: "Who dares to wear gold?"}
+  - {toma: 33,  personaje: emperador,   voz: Algieba,    como: "hypnotized emperor, excited like a child", texto: "Again. Again!"}
+  - {toma: 44,  personaje: gladiador,   voz: Algenib,    como: "huge gladiator speaking tenderly to a small lion", texto: "Are you tired too?"}
+  - {toma: 62,  personaje: capataz,     voz: Charon,     como: "bossy construction foreman", texto: "New sled! Pull!"}
+  - {toma: 67,  personaje: capataz,     voz: Charon,     como: "kneeling foreman, trembling with fear", texto: "The sun god!"}
+  - {toma: 71,  personaje: sacerdote,   voz: Iapetus,    como: "very polite, ceremonious priest", texto: "Oh, great god… could you make it rain?"}
+  - {toma: 84,  personaje: caballero,   voz: Alnilam,    como: "medieval knight accusing, firm", texto: "Witchcraft!"}
+  - {toma: 88,  personaje: juez,        voz: Rasalgethi, como: "old, incredulous judge, slightly nasal voice", texto: "You can… read?"}
+  - {toma: 93,  personaje: rey,         voz: Schedar,    como: "scandalized king", texto: "Wash my hands? Me?"}
+  - {toma: 112, personaje: vikingo,     voz: Fenrir,     como: "Viking chief shouting at the top of his lungs", texto: "LITTLE SUN!"}
+  - {toma: 120, personaje: vikingo,     voz: Fenrir,     como: "Viking chief pointing at the horizon, determined", texto: "Head west!"}
+  - {toma: 126, personaje: vikingos,    voz: [Fenrir, Algenib, Charon], como: "Vikings singing off-key and laughing", texto: "Little sun, little sun!"}
+  - {toma: 166, personaje: bisabuelo,   voz: Enceladus,  como: "kind 1960s shopkeeper, half smiling", texto: "Here, kid, you're barefoot."}
+  - {toma: 158, personaje: abuela_nina, voz: Leda,       como: "ten-year-old girl crying and calling her dog", texto: "Button! Button!"}
+  - {toma: 172, personaje: abuela_nina, voz: Leda,       como: "ten-year-old girl laughing", texto: "What a strange name."}
+  - {toma: 178, personaje: astronauta,  voz: Achird,     como: "astronaut on the radio, puzzled", texto: "Control… we have company."}
+  - {toma: 190, personaje: ciudadano,   voz: Umbriel,    como: "man from the future whispering with envy", texto: "You breathe for free?"}
+  - {toma: 193, personaje: nina_futuro, voz: Despina,    como: "little girl asking quietly", texto: "What does the sky look like?"}
+  - {toma: 196, personaje: robot,       voz: Kore,       como: "robot teacher, flat mechanical voice", texto: "Erasing… Error. Error."}
+  - {toma: 197, personaje: guardia,     voz: Sadaltager, como: "guard speaking through a megaphone, curt", texto: "Halt! Breathing without a meter."}
+  - {toma: 212, personaje: madre,       voz: Aoede,      como: "mom crouching, puzzled", texto: "Is this… a footprint?"}
+  - {toma: 217, personaje: padre,       voz: Iapetus,    como: "resigned dad", texto: "Fine. But you're walking it."}
+  - {toma: 221, personaje: abuela,      voz: Gacrux,     como: "moved grandmother", texto: "I know, sweetheart."}
