@@ -19,7 +19,7 @@ on:
         type: string
         required: true
       guion:
-        description: "El guion entero"
+        description: "El guion entero (puede llevar [cómo se dice] delante de cada frase y {0.5} de silencio detrás)"
         type: string
         required: true
       velocidad:

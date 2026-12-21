@@ -44,12 +44,11 @@ ESTILO_OSCURO = ("Narrador de historias de miedo en español de España: voz gra
                  "Ritmo pausado, silencios breves antes de lo inquietante y la primera frase dicha despacio, con tensión. Nunca exagerado.")
 ESTILO_EN_OSCURO = ("Narrator of a dark sci-fi horror story in natural American English: low, close and quiet voice, as if telling a secret at night. "
                     "Unhurried pace, short silences before the unsettling parts, and the first sentence said slowly, with tension. Never theatrical.")
-# Serie «En este pueblo…» (dentro de El Otro Pasado): la cuenta Leo, un niño, en primera persona.
-ESTILO_PUEBLO = ("Niño travieso y listo que cuenta un secreto increíble a sus amigos, en español de España. Voz joven, muy expresiva y rápida, "
-                 "con cambios de tono constantes: entusiasmo en las reglas absurdas, risa contenida en los chistes y, cuando la historia se pone seria, "
-                 "baja la voz casi a un susurro y deja un silencio corto antes de la última frase. Nunca suena a locutor.")
+# Serie «En este pueblo…» (dentro de El Otro Pasado): la cuenta Leo. La voz está creada a medida en Google AI Studio, así que
+# el carácter ya va en ella; aquí solo lo que no lleve indicación propia (ver «Guion dirigido»).
+ESTILO_PUEBLO = "lively and playful, telling an unbelievable secret to friends. Native Castilian Spanish from Spain"
 CANALES = {
-    "en_este_pueblo": {"voz": "Puck", "estilo": ESTILO_PUEBLO, "velocidad": 1.12},   # voz provisional hasta que Marcos elija
+    "en_este_pueblo": {"voz": "voice_5mbimhceqpq6", "estilo": ESTILO_PUEBLO, "velocidad": 1.08},
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
@@ -74,6 +73,22 @@ def ajustes_canal(canal: str) -> dict:
         if datos.get("velocidad_voz"):
             base["velocidad"] = float(datos["velocidad_voz"])
     return base
+
+
+def guion_dirigido(guion: str) -> list[tuple[str, str, float]]:
+    """Guion dirigido: cada trozo lleva delante cómo se dice, y detrás (opcional) el silencio en segundos.
+
+        [asombrado, como un secreto] ¡En este pueblo, si mientes... flotas! {0.3} [divertido] Una mentira pequeña...
+
+    Devuelve [(cómo, texto, silencio)]. Lista vacía si el guion es normal, sin indicaciones.
+    """
+    trozos = []
+    for como, resto in re.findall(r"\[([^\]]+)\]\s*([^\[]+)", guion):
+        pausa = re.search(r"\{\s*([\d.,]+)\s*\}", resto)
+        texto = re.sub(r"\{[^}]*\}", "", resto).strip()
+        if texto:
+            trozos.append((como.strip(), texto, float(pausa.group(1).replace(",", ".")) if pausa else PAUSA))
+    return trozos
 
 
 def frases_por_linea(guion: str) -> str:
@@ -112,11 +127,17 @@ def main():
     carpeta = Path("salida") / nombre
     (carpeta / "audio").mkdir(parents=True, exist_ok=True)
 
-    # 1. La voz, en tandas cortadas al final de una frase
-    partes = tandas(guion)
+    # 1. La voz: trozo a trozo si el guion va dirigido; si no, en tandas cortadas al final de una frase
+    dirigido = guion_dirigido(guion)
+    if dirigido:
+        guion = " ".join(t for _, t, _ in dirigido)     # sin indicaciones, para los subtítulos y los tiempos
+    partes = [] if dirigido else tandas(guion)
     print(f"Canal: {canal} · voz {ajustes['voz']} · velocidad {velocidad} · {len(guion.split())} palabras")
     silencio = np.zeros(int(PAUSA * voz.sr), dtype=np.float32)
     trozos = []
+    for como, texto, pausa in dirigido:
+        voz.estilo = como if ajustes.get("idioma") == "en" else f"{como}. Native Castilian Spanish from Spain"
+        trozos += [voz.decir(texto), np.zeros(int(pausa * voz.sr), dtype=np.float32)]
     for i, p in enumerate(partes, 1):
         print(f"Tanda {i}/{len(partes)}")
         trozos += [voz.decir(p), silencio]
