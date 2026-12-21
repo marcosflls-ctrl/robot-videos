@@ -44,7 +44,12 @@ ESTILO_OSCURO = ("Narrador de historias de miedo en español de España: voz gra
                  "Ritmo pausado, silencios breves antes de lo inquietante y la primera frase dicha despacio, con tensión. Nunca exagerado.")
 ESTILO_EN_OSCURO = ("Narrator of a dark sci-fi horror story in natural American English: low, close and quiet voice, as if telling a secret at night. "
                     "Unhurried pace, short silences before the unsettling parts, and the first sentence said slowly, with tension. Never theatrical.")
+# Serie «En este pueblo…» (dentro de El Otro Pasado): la cuenta Leo, un niño, en primera persona.
+ESTILO_PUEBLO = ("Niño travieso y listo que cuenta un secreto increíble a sus amigos, en español de España. Voz joven, muy expresiva y rápida, "
+                 "con cambios de tono constantes: entusiasmo en las reglas absurdas, risa contenida en los chistes y, cuando la historia se pone seria, "
+                 "baja la voz casi a un susurro y deja un silencio corto antes de la última frase. Nunca suena a locutor.")
 CANALES = {
+    "en_este_pueblo": {"voz": "Puck", "estilo": ESTILO_PUEBLO, "velocidad": 1.12},   # voz provisional hasta que Marcos elija
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
