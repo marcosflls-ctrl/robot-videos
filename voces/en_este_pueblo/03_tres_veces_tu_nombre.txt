@@ -1,0 +1,19 @@
+[thrilled, revealing an unbelievable rule, fast and punchy] En este pueblo, si dicen tu nombre tres veces, apareces. {0.2}
+[amused, matter of fact] Estés donde estés. {0.3}
+[holding back a laugh, fast] El alcalde ya no se ducha tranquilo. {0.25}
+[deadpan, quick] Y jugar al escondite duró un día. {0.4}
+[suddenly quieter, serious] Pero en mi casa hay un nombre que nadie dice. {0.3}
+[tender, almost whispering] Teo. Mi hermano pequeño. {0.25}
+[sad, simple] Se perdió en la niebla. {0.35}
+[sad, a bit faster] Mamá lo llamó mil veces. Nunca apareció. {0.4}
+[secretive, determined] Anoche subí al faro. {0.3}
+[calling out, louder each time, hopeful] ¡Teo! ¡Teo! ¡Teo! {0.5}
+[startled, breath caught] Y noté un tirón. {0.5}
+[stunned, slow] No apareció él. {0.35}
+[astonished whisper, very clear] Aparecí yo. {0.5}
+[overwhelmed, moved] Teo estaba delante de mí, en la niebla. {0.3}
+[imitating a very small child, proud and sweet] He aprendido a decir tu nombre. {0.4}
+[urgent, brave] La niebla no lo soltaba. Así que le agarré la mano. {0.35}
+[tense, fast] Y en casa, mamá vio mi cama vacía. {0.3}
+[imitating a mother calling, desperate, louder each time] ¡Leo! ¡Leo! ¡Leo! {0.45}
+[bursting with joy, warm, the end of the story] Aparecimos los dos. {0.1}
