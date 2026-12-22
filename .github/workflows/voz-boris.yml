@@ -12,7 +12,7 @@ on:
       canal:
         description: "Canal (cada uno tiene su voz)"
         type: choice
-        options: ["historia", "medioambiente", "historia_alternativa", "misterios", "historia_alternativa_en", "misterios_en", "otro_futuro", "otro_futuro_en", "en_este_pueblo"]
+        options: ["historia", "medioambiente", "historia_alternativa", "misterios", "historia_alternativa_en", "misterios_en", "otro_futuro", "otro_futuro_en", "en_este_pueblo", "en_este_pueblo_en", "dinero"]
         default: "historia"
       titulo:
         description: "Título del Short (solo para el nombre de la carpeta)"

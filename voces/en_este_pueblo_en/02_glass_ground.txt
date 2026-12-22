@@ -1,0 +1,22 @@
+[hushed but thrilled, revealing a forbidden secret, punchy, natural American English] In this town, at eight o'clock sharp, the ground turns to glass. {0.3}
+[whispered warning, very serious] And looking down is forbidden. {0.4}
+[fast, amused, as if totally normal] That's why we all have rugs. So many rugs. {0.3}
+[holding back a laugh] And my grandpa has slept in his slippers for thirty years. {0.4}
+[quick, conspiratorial] If you ask why, they change the subject. If you keep asking, they buy you ice cream. {0.35}
+[deadpan, very dry] I had fourteen ice creams in the freezer. {0.5}
+[low, starting a scary story] Last night, at eight, I dropped a coin. {0.3}
+[following it with the eyes, tense] It rolled away, slipped under the rug... and made no sound. {0.6}
+[whisper, nervous, daring] I lifted one corner. Just one corner. {0.6}
+[stunned, breathless awe] There was another town down there. Upside down. {0.4}
+[the voice freezes, chilled] And a boy with my exact same curl, staring at me. {0.5}
+[cautious, almost a whisper] I waved my hand. {0.5}
+[very quiet, frightened] He didn't. {0.6}
+[tense, breath held] He pulled out a sign and stuck it to the glass. {0.35}
+[reading slowly, afraid] It said: stop looking. {0.5}
+[a slow chilling whisper, every word clear] You are the reflection. {0.6}
+[frozen, barely breathing] Then he raised his hand. {0.4}
+[terrified whisper] And mine went up by itself. {0.5}
+[sudden, fast, startled] I dropped the rug! {0.35}
+[relieved, catching his breath] And my hand was mine again. {0.45}
+[back to normal, dry humour] Now I sleep in my slippers, just like my grandpa. {0.35}
+[deadpan, very satisfied] And I'm up to fifteen ice creams. {0.1}

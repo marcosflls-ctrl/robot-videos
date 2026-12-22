@@ -1,0 +1,14 @@
+[intrigued, as if revealing an absurd rule, punchy] En este pueblo, el dinero caduca. {0.25}
+[amused, quick] Si guardas un billete, cada mes vale menos. {0.25}
+[fast, energetic] Nadie ahorra. Todos corren a gastar. {0.3}
+[ironic, dry] Parece una locura. {0.35}
+[lower, serious, telling a story] Pero aquí no había trabajo. Y quien tenía dinero, lo escondía. {0.35}
+[conspiratorial, a smile growing] Así que el alcalde imprimió sus propios billetes. {0.3}
+[mischievous, revealing the trick] Con una trampa: cada mes hay que pegarles un sello. Y lo pagas tú. {0.4}
+[surprised, speeding up] De pronto, el dinero empezó a correr. {0.25}
+[bright, quick] Se arreglaron calles. Se encendieron farolas. {0.25}
+[impressed, clear] El paro bajó una cuarta parte. En el resto del país, subía. {0.45}
+[slower, emphatic, almost a whisper] Y esto pasó de verdad. Wörgl, Austria, mil novecientos treinta y dos. {0.4}
+[fast, enthusiastic] Ciento setenta alcaldes fueron a escucharlo. Querían copiarlo. {0.35}
+[sudden, dry, like a door closing] Y el banco central lo prohibió. {0.5}
+[ironic, slow, the final punchline] El dinero que caducaba... también caducó. {0.1}

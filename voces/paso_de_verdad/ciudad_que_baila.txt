@@ -1,0 +1,13 @@
+[intrigued, a little sinister, punchy] En esta ciudad, nadie puede parar de bailar. {0.3}
+[quiet, eerie, word by word] Empezó una mujer. Sola. Sin música. {0.35}
+[uneasy] Bailó un día entero. Y al siguiente, otra vez. {0.3}
+[growing alarm, faster] En una semana eran treinta. En un mes, cuatrocientos. {0.4}
+[solemn, mock seriousness] Los médicos dijeron que tenían la sangre caliente. {0.25}
+[incredulous, ironic pause] Que la cura era... bailar más. {0.4}
+[fast, absurd, amused] Así que el ayuntamiento montó un escenario. Y contrató músicos. {0.35}
+[dry, dark] Fue mucho peor. {0.5}
+[serious, emphatic] Y esto pasó de verdad. Estrasburgo, mil quinientos dieciocho. {0.4}
+[firm] Al final, prohibieron el baile. {0.3}
+[tired, slow] Los subieron a unos carros, y los llevaron a un santuario. {0.35}
+[relief, almost a whisper] Y allí, por fin... pararon. {0.5}
+[mysterious, close, the end] Quinientos años después, nadie sabe por qué empezó. {0.1}

@@ -1,0 +1,14 @@
+[intrigued, ironic, punchy] En este país, el café sube de precio mientras te lo bebes. {0.3}
+[light, quick, as if ordering] Pides uno: cinco mil marcos. Pides otro. {0.3}
+[shocked, dry] Y la cuenta son catorce mil. {0.4}
+[fast, urgent] Aquí cobras varias veces al día. Coges el dinero y corres. {0.25}
+[breathless, resigned] Si llegas tarde a la tienda, ya no te llega. {0.35}
+[lower, matter of fact, bitter humour] Quemar billetes sale más barato que comprar leña. {0.3}
+[soft, a sad smile] Los niños hacen cometas con ellos. {0.45}
+[slower, emphatic, serious] Y esto pasó de verdad. Alemania, mil novecientos veintitrés. {0.35}
+[clear, building up] El gobierno imprimía dinero sin parar. Y cuanto más imprimía, menos valía. {0.35}
+[incredulous] Un dólar llegó a costar cuatro billones de marcos. {0.45}
+[relieved, turning point] Hasta que hicieron una moneda nueva. Y borraron doce ceros. {0.4}
+[tender, close] Una mujer tuvo en la mano su primer marco nuevo. {0.3}
+[amused, warm] Y se compró una panera. {0.35}
+[moved, slow, the end of the story] Solo por la ilusión de ver algo... que costaba uno. {0.1}

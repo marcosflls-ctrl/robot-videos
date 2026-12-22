@@ -49,6 +49,9 @@ ESTILO_EN_OSCURO = ("Narrator of a dark sci-fi horror story in natural American 
 ESTILO_PUEBLO = "lively and playful, telling an unbelievable secret to friends. Native Castilian Spanish from Spain"
 CANALES = {
     "en_este_pueblo": {"voz": "voice_5mbimhceqpq6", "estilo": ESTILO_PUEBLO, "velocidad": 1.08},
+    "en_este_pueblo_en": {"voz": "voice_5mbimhceqpq6", "estilo": "lively and playful, telling an unbelievable secret to friends, natural American English",
+                          "velocidad": 1.08, "idioma": "en"},
+    "dinero": {"voz": "Puck", "estilo": "lively, curious and close, a bit ironic. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
