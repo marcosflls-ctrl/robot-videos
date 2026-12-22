@@ -1,0 +1,13 @@
+[Fenrir | cocky villain, playful, thrilled, showing off a prank] He dibujado un agujero negro en tu cocina. {0.25}
+[Algieba | very calm, low, unimpressed] ¿De qué tamaño? {0.2}
+[Fenrir | teasing, as if it were nothing] Como una canica. {0.25}
+[Algieba | calm, precise, slightly ominous] Entonces pesa lo mismo que la Tierra entera. {0.4}
+[Fenrir | mischievous, delighted] ¿Y cuánto tardaría en tragarte? {0.25}
+[Algieba | low, slow, factual] Menos de una millonésima de segundo. {0.3}
+[Fenrir | laughing, villainous] ¡No te da tiempo ni a gritar! {0.35}
+[Algieba | calm, building tension] Detrás de ti van la nevera, el edificio y el planeta entero. {0.25}
+[Algieba | almost whispered, fascinated] De ahí no escapa ni la luz. {0.35}
+[Fenrir | triumphant, epic] ¡Y nadie puede pararlo! {0.4}
+[Algieba | very calm, raising an eyebrow] ¿Con qué lo has dibujado? {0.35}
+[Fenrir | suddenly small, realising the mistake] Con... tiza. {0.45}
+[Algieba | warm, half smiling, final] Dile a quien friega en tu casa que hoy ha salvado el mundo. {0.1}
