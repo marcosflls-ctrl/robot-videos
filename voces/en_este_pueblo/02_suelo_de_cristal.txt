@@ -16,4 +16,11 @@
 [very quiet, frightened] Él no la movió. {0.8}
 [tense, breath held] Sacó un cartel y lo pegó al cristal. {0.4}
 [reading slowly, afraid] Ponía: deja de mirar. {0.6}
-[a slow chilling whisper, every word clear] El reflejo sois vosotros. {0.1}
+[a slow chilling whisper, every word clear] El reflejo sois vosotros. {0.6}
+[frozen, barely breathing] Entonces él levantó la mano. {0.5}
+[terrified whisper, slow] Y la mía se levantó sola. {0.7}
+[sudden, fast, startled] ¡Solté la alfombra de golpe! {0.4}
+[relieved, catching his breath] Y mi mano volvió a ser mía. {0.5}
+[understanding at last, serious] Por eso está prohibido mirar abajo. {0.5}
+[back to normal, dry humour] Ahora duermo con las zapatillas puestas, como mi abuelo. {0.4}
+[deadpan, very satisfied] Y ya voy por quince helados. {0.1}
