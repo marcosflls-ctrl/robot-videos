@@ -1,0 +1,19 @@
+[hushed but thrilled, revealing a forbidden secret, punchy] En este pueblo, a las ocho en punto, el suelo se vuelve de cristal. {0.3}
+[whispered warning, very serious] Y está prohibido mirar abajo. {0.5}
+[fast, amused, as if it were totally normal] Por eso todos tenemos alfombras. Muchas alfombras. {0.35}
+[mocking, enjoying the joke] El cartero vuelve a casa con los ojos vendados. {0.4}
+[holding back a laugh] Y mi abuelo lleva treinta años durmiendo con las zapatillas puestas. {0.5}
+[suddenly suspicious, quieter] Nadie explica por qué. {0.35}
+[quick, conspiratorial, counting on the fingers] Si preguntas, te cambian de tema. Si insistes, te compran un helado. {0.4}
+[deadpan, very dry] Yo tenía catorce helados en el congelador. {0.6}
+[low, starting a scary story] Anoche, a las ocho, se me cayó una moneda. {0.35}
+[following it with the eyes, slowing down, tense] Rodó, se coló bajo la alfombra... y no sonó. {0.8}
+[whisper, nervous, daring] Levanté una esquina. Solo una esquina. {0.8}
+[stunned, breathless awe] Abajo había otro pueblo. Del revés. {0.35}
+[amazed, a bit faster, looking everywhere] Con las mismas casas, la misma fuente y las mismas farolas. {0.4}
+[the voice freezes, chilled] Y un niño con mi mismo rizo, mirándome. {0.7}
+[cautious, almost a whisper] Moví la mano. {0.6}
+[very quiet, frightened] Él no la movió. {0.8}
+[tense, breath held] Sacó un cartel y lo pegó al cristal. {0.4}
+[reading slowly, afraid] Ponía: deja de mirar. {0.6}
+[a slow chilling whisper, every word clear] El reflejo sois vosotros. {0.1}
