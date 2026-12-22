@@ -51,6 +51,8 @@ CANALES = {
     "en_este_pueblo": {"voz": "voice_5mbimhceqpq6", "estilo": ESTILO_PUEBLO, "velocidad": 1.08},
     "en_este_pueblo_en": {"voz": "voice_5mbimhceqpq6", "estilo": "lively and playful, telling an unbelievable secret to friends, natural American English",
                           "velocidad": 1.08, "idioma": "en"},
+    # Serie «Soy…»: los objetos hablan (cada frase lleva su voz) y Cerrojo los presenta con Algieba.
+    "soy": {"voz": "Algieba", "estilo": "very calm, low and close. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "dinero": {"voz": "Puck", "estilo": "lively, curious and close, a bit ironic. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
@@ -83,6 +85,7 @@ def guion_dirigido(guion: str) -> list[tuple[str, str, float]]:
 
         [asombrado, como un secreto] ¡En este pueblo, si mientes... flotas! {0.3} [divertido] Una mentira pequeña...
 
+    Con varios personajes, el nombre de la voz de Gemini va delante de una barra: [Algieba | tranquilo] Habla.
     Devuelve [(cómo, texto, silencio)]. Lista vacía si el guion es normal, sin indicaciones.
     """
     trozos = []
@@ -92,6 +95,12 @@ def guion_dirigido(guion: str) -> list[tuple[str, str, float]]:
         if texto:
             trozos.append((como.strip(), texto, float(pausa.group(1).replace(",", ".")) if pausa else PAUSA))
     return trozos
+
+
+def voz_y_estilo(como: str, voz_canal: str) -> tuple[str, str]:
+    """«Algieba | tranquilo» → ("Algieba", "tranquilo"). Sin barra, la voz es la del canal."""
+    voz, barra, estilo = como.partition("|")
+    return (voz.strip() or voz_canal, estilo.strip()) if barra else (voz_canal, como.strip())
 
 
 def frases_por_linea(guion: str) -> str:
@@ -139,6 +148,7 @@ def main():
     silencio = np.zeros(int(PAUSA * voz.sr), dtype=np.float32)
     trozos = []
     for como, texto, pausa in dirigido:
+        voz.voz, como = voz_y_estilo(como, ajustes["voz"])
         voz.estilo = como if ajustes.get("idioma") == "en" else f"{como}. Native Castilian Spanish from Spain"
         trozos += [voz.decir(texto), np.zeros(int(pausa * voz.sr), dtype=np.float32)]
     for i, p in enumerate(partes, 1):
