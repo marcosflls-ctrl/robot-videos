@@ -1,4 +1,4 @@
-# Segunda tanda diaria: un vídeo por web con su ÚLTIMO ARTÍCULO publicado (lee el RSS público).
+# PARADO (dic 2026): solo se lanza a mano. Segunda tanda diaria: un vídeo por web con su ÚLTIMO ARTÍCULO publicado (lee el RSS público).
 # Te lo manda por Telegram y lo sube a YouTube EN PRIVADO. Si una web no ha publicado nada
 # nuevo, ese día no hay segundo vídeo de esa web.
 # También a mano: pestaña "Actions" -> "Vídeos de los artículos" -> "Run workflow".
@@ -10,8 +10,10 @@ on:
   # PAUSA (nov 2026): las tandas automáticas solo hacen Zona Leonida. Al Final de Mes y Dinero en Claro
   # están parados porque sus robots de noticias no se actualizan. A mano se pueden seguir lanzando.
   # Para reactivarlos, quita «github.event_name == 'schedule' && 'gta' ||» de la línea WEBS.
-  schedule:
-    - cron: "7 16 * * *"
+  # PARADO (dic 2026): ya no se lanza solo, porque el canal de YouTube de Zona Leonida pasa a ser el de
+  # Combo (videojuegos). A mano se puede seguir lanzando. Para reactivarlo, quita las «#» de estas dos líneas:
+  # schedule:
+  #   - cron: "7 16 * * *"
   workflow_dispatch:
     inputs:
       voz_gemini:

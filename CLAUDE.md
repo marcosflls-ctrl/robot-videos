@@ -27,8 +27,8 @@ Da servicio a dos grupos de vídeos:
 
 | Robot (nombre en Actions) | Archivo | Cuándo | Script principal | Adónde va el resultado |
 |---|---|---|---|---|
-| Vídeos de las tres webs | `video-webs.yml` | cada día, 03:13 UTC | `video_webs.py` | Telegram y YouTube **en privado** |
-| Vídeos de los artículos | `video-articulos.yml` | cada día, 16:07 UTC | `video_articulos.py` | Telegram y YouTube **en privado** |
+| Vídeos de las tres webs | `video-webs.yml` | a mano (parado, dic 2026) | `video_webs.py` | Telegram y YouTube **en privado** |
+| Vídeos de los artículos | `video-articulos.yml` | a mano (parado, dic 2026) | `video_articulos.py` | Telegram y YouTube **en privado** |
 | Vídeo de quiz | `video-quiz.yml` | cada día, 16:37 UTC | `quiz.py`, `quiz_largo.py` | Telegram y Drive |
 | Vídeo largo (historia y misterios) | `video-historia.yml` | a mano | `historia.py` | Telegram y Drive |
 | Voz para vídeo animado 2D | `voz-guion.yml` | a mano | `voz_guion.py` | Telegram |
@@ -41,8 +41,8 @@ Da servicio a dos grupos de vídeos:
 | Prueba de voces | `prueba-voces.yml` | a mano | `voz_kokoro.py`, `voz_chatterbox.py` | Telegram |
 
 - GitHub puede retrasar varias horas los robots programados.
-- **En pausa desde noviembre de 2026:** las tandas automáticas de webs y artículos solo hacen Zona Leonida. Cómo
-  reactivar las otras dos está explicado al principio de cada workflow.
+- **Parados desde diciembre de 2026:** las tandas automáticas de webs y artículos. Cómo reactivarlas está explicado al
+  principio de cada workflow.
 - Los resultados también quedan unos días en la ejecución, apartado **Artifacts**.
 
 ## Cómo está organizado
