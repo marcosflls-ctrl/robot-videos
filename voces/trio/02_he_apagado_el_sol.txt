@@ -7,7 +7,8 @@
 [Algieba | low] ¿Y en un año? {0.2}
 [Sulafat | grave] A más de setenta. Y el mar, cubierto de hielo. {0.3}
 [Fenrir | triumphant, epic] ¡He ganado! {0.35}
-[Sulafat | warm, powerful, half smiling] Te has olvidado de mí. En el fondo del mar, la Tierra sigue caliente. {0.3}
+[Sulafat | confident, intriguing, a secret about to be revealed] Te has olvidado de mí. Mira ahí abajo. {0.3}
+[Sulafat | warm, powerful, half smiling] En el fondo del mar, la Tierra sigue caliente. {0.3}
 [Algieba | almost whispered, fascinated] Y allí abajo hay vida que nunca ha visto el Sol. {0.4}
 [Fenrir | small, defeated] ¿Y eso... cómo se apaga? {0.3}
 [Sulafat | warm, final] No se apaga. {0.35}

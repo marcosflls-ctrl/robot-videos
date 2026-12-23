@@ -5,6 +5,7 @@
 [Algieba | calm but offended] Si acabo de sentarme. {0.3}
 [Sulafat | clear, explaining with energy] Cuanto más dinero dibuja, menos vale cada billete. {0.2}
 [Fenrir | stubborn, playful] ¡Pues dibujo más! {0.3}
+[Sulafat | sudden warning, intriguing, lowering the tempo but not the volume] Cuidado. Mira lo que hacen con tus billetes. {0.2}
 [Sulafat | urgent, building up] La gente cobra y sale corriendo a comprar. Quemar billetes sale más barato que la leña. {0.35}
 [Algieba | low, serious] Y esto pasó de verdad. Alemania, mil novecientos veintitrés. {0.35}
 [Fenrir | proud, laughing] ¡Un dólar, cuatro billones de marcos! {0.3}
