@@ -1,4 +1,4 @@
-[full energy, loud and gripping from the very first word, breaking terrible news] ¡Tres hombres vivían en este faro! ¡Y desaparecieron los tres! {0.2}
+[full energy, loud and gripping from the very first word, breaking terrible news] ¡Tres hombres desaparecieron de este faro! {0.2}
 [fast, tense, setting the scene] Escocia, mil novecientos. Un barco pasa de noche, y el faro está apagado. {0.25}
 [grave, quick] El relevo no llega hasta once días después. {0.3}
 [slower, listing clues, tension rising] La verja, cerrada. El reloj, parado. Y dentro, nadie. {0.45}

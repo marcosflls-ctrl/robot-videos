@@ -1,4 +1,4 @@
-[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain showing off] ¡He dibujado dinero para todo el país! ¡Infinito! {0.15}
+[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain showing off] ¡He dibujado dinero infinito! {0.15}
 [Algieba | calm, casual, ordering] Un café, por favor. ¿Cuánto es? {0.2}
 [Sulafat | warm, clear] Cinco mil marcos. {0.3}
 [Sulafat | dry, apologetic, a moment later] Ahora, catorce mil. {0.25}
