@@ -1,0 +1,14 @@
+[full energy, loud and gripping from the very first word, breaking terrible news] ¡Tres hombres vivían en este faro! ¡Y desaparecieron los tres! {0.2}
+[fast, tense, setting the scene] Escocia, mil novecientos. Un barco pasa de noche, y el faro está apagado. {0.25}
+[grave, quick] El relevo no llega hasta once días después. {0.3}
+[slower, listing clues, tension rising] La verja, cerrada. El reloj, parado. Y dentro, nadie. {0.45}
+[ironic, conspiratorial] Seguro que te han contado lo de la silla volcada y la cena servida. {0.2}
+[blunt, sharp] Mentira. Salió de un poema. {0.3}
+[leaning in, ominous, intriguing] Lo que sí había da más miedo. {0.4}
+[slow, chilling, almost flat] Un abrigo. Colgado en su percha. {0.4}
+[tense, building] Fuera había temporal. Dos salieron con la ropa de agua. El tercero salió en camisa. {0.35}
+[urgent question] ¿Qué oyó, para salir corriendo así? {0.35}
+[grave, impressed by the sheer force] En el embarcadero, el mar había arrancado un salvavidas a más de treinta metros de altura. {0.3}
+[calm, factual] La investigación concluyó que una ola se los llevó a los tres. {0.35}
+[quiet but intense, moved] Quizá el tercero solo corrió a avisarlos. {0.4}
+[solemn, final, closing the case] Nunca los encontraron. El abrigo seguía en la percha. {0.1}
