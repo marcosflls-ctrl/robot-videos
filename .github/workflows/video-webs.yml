@@ -1,7 +1,7 @@
 # Vídeos de prueba de las tres webs: Zona Leonida, Al Final de Mes y Dinero en Claro.
 # Lee los datos de las dos webs (solo lectura), monta los vídeos con tu voz
 # te los manda por Telegram y los sube a YouTube EN PRIVADO (no publica nada ni toca las webs).
-# Se lanza solo cada mañana; también a mano: pestaña "Actions" -> "Vídeos de las tres webs" -> "Run workflow".
+# Está parado (dic 2026): solo se lanza a mano: pestaña "Actions" -> "Vídeos de las tres webs" -> "Run workflow".
 
 name: Vídeos de las tres webs
 
@@ -13,8 +13,10 @@ on:
   # PAUSA (nov 2026): las tandas automáticas solo hacen Zona Leonida. Al Final de Mes y Dinero en Claro
   # están parados porque sus robots de noticias no se actualizan. A mano se pueden seguir lanzando.
   # Para reactivarlos, quita «github.event_name == 'schedule' && 'gta' ||» de la línea WEBS.
-  schedule:
-    - cron: "13 3 * * *"
+  # PARADO (dic 2026): ya no se lanza solo, porque el canal de YouTube de Zona Leonida pasa a ser el de
+  # Combo (videojuegos). A mano se puede seguir lanzando. Para reactivarlo, quita las «#» de estas dos líneas:
+  # schedule:
+  #   - cron: "13 3 * * *"
   workflow_dispatch:
     inputs:
       motor_voz:
