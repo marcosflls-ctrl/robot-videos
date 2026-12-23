@@ -1,0 +1,14 @@
+[Fenrir | cocky villain, thrilled, showing off] He dibujado dinero para todo el país. ¡Infinito! {0.25}
+[Algieba | calm, casual, ordering] Un café, por favor. ¿Cuánto es? {0.2}
+[Sulafat | warm, clear] Cinco mil marcos. {0.3}
+[Sulafat | dry, apologetic, a moment later] Ahora, catorce mil. {0.25}
+[Algieba | calm but offended] Si acabo de sentarme. {0.3}
+[Sulafat | clear, explaining with energy] Cuanto más dinero dibuja, menos vale cada billete. {0.2}
+[Fenrir | stubborn, playful] ¡Pues dibujo más! {0.3}
+[Sulafat | urgent, building up] La gente cobra y sale corriendo a comprar. Quemar billetes sale más barato que la leña. {0.35}
+[Algieba | low, serious] Y esto pasó de verdad. Alemania, mil novecientos veintitrés. {0.35}
+[Fenrir | proud, laughing] ¡Un dólar, cuatro billones de marcos! {0.3}
+[Algieba | very calm, raising an eyebrow] ¿Y cómo se para? {0.25}
+[Sulafat | firm, half smiling] Con una moneda nueva. Y borrando doce ceros. {0.3}
+[Fenrir | suddenly scared] ¿Borrando? No, borrando no. {0.4}
+[Algieba | very calm, final, dry humour] El café lo pagas tú. Y con tiza, no. {0.1}
