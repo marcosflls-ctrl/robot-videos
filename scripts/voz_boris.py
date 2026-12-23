@@ -58,6 +58,8 @@ CANALES = {
     "trio": {"voz": "Algieba", "estilo": "calm and close. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "soy": {"voz": "Algieba", "estilo": "very calm, low and close. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "dinero": {"voz": "Puck", "estilo": "lively, curious and close, a bit ironic. Native Castilian Spanish from Spain", "velocidad": 1.1},
+    # Combo: el niño pelirrojo de los videojuegos.
+    "combo": {"voz": "Puck", "estilo": "a cheeky, hyperactive twelve-year-old gamer, bright youthful voice, fast and funny. Native Castilian Spanish from Spain", "velocidad": 1.12},
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
