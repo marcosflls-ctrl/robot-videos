@@ -1,5 +1,5 @@
-[Fenrir | cocky villain, thrilled] He parado la Tierra en seco. {0.2}
-[Algieba | calm but shouting over the wind] ¿Y por qué salgo volando? {0.2}
+[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain, thrilled] ¡He parado la Tierra en seco! {0.1}
+[Algieba | shouting over the wind, alarmed, fast] ¿¡Y por qué salgo volando!? {0.2}
 [Sulafat | amused, clear] Porque tú no te has parado. Ibas a más de mil doscientos kilómetros por hora. {0.3}
 [Algieba | offended, deadpan] Pero si estaba en el sofá. {0.3}
 [Sulafat | warm, explaining] El suelo gira. Y tú con él. Siempre. {0.3}

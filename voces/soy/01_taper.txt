@@ -1,5 +1,5 @@
-[Algieba | very calm, low, cool and close, half smiling, as if he already knew the answer] Este táper sabe algo de ti. {0.25}
-[Algieba | relaxed, inviting, quietly powerful] Habla. {0.35}
+[Algieba | energetic, loud and fast from the very first word, dramatic showman revealing a scandal] ¡Este táper sabe algo de ti! {0.15}
+[Algieba | powerful, commanding, punchy] ¡Habla! {0.25}
 [Sadachbia | indignant but funny, punchy, close to the mic] Soy el táper de tu madre. {0.2}
 [Sadachbia | dramatic, mock tragedy] Y llevo ocho meses secuestrado. {0.35}
 [Sadachbia | nostalgic, warm] Salí de casa un domingo, lleno de croquetas. {0.25}

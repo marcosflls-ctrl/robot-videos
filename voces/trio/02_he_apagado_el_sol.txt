@@ -1,5 +1,5 @@
-[Fenrir | cocky villain, triumphant] He apagado el Sol. {0.25}
-[Algieba | calm, unimpressed] Mentira. Sigo viéndolo. {0.25}
+[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain, triumphant] ¡He apagado el Sol! {0.15}
+[Algieba | quick, sharp, amused] ¡Mentira! Sigo viéndolo. {0.25}
 [Fenrir | teasing, mysterious] Espera ocho minutos. {0.25}
 [Sulafat | clear, fascinated] Es lo que tarda su luz en llegar hasta aquí. {0.5}
 [Fenrir | laughing in the dark] ¡Buenas noches a todos! {0.3}
