@@ -1,7 +1,7 @@
 # Voz para los Shorts animados con la skill «Boris 3D» (se renderizan en el ordenador de Marcos).
 # Eliges el canal y pegas el guion; el robot graba la voz de Gemini de ese canal, mide cuándo suena cada palabra
 # y te manda por Telegram un .zip con voice.wav, script.txt y words.json. NO publica nada.
-# Gasta cupo de la voz de Gemini (un Short son 1 o 2 peticiones).
+# Gasta cupo de la voz de Gemini: un guion dirigido entero es UNA petición (antes, una por frase).
 # Se lanza a mano: pestaña "Actions" -> "Voz para Short de Boris 3D" -> "Run workflow".
 
 name: Voz para Short de Boris 3D

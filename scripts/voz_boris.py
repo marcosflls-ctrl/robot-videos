@@ -14,6 +14,8 @@ Variables:
     TITULO          título del vídeo (solo para el nombre de la carpeta)
     GUION           texto del guion
     VELOCIDAD       vacío o «canal» = la del canal; si no, un número (1.1 = un 10 % más rápida)
+    TOMA            vacío = el guion dirigido entero en UNA petición (gasta 1 del cupo diario);
+                    «frases» = una petición por frase, como antes (gasta tantas como frases)
     GEMINI_API_KEY  clave de la API de Gemini
 """
 import json
@@ -103,6 +105,31 @@ def voz_y_estilo(como: str, voz_canal: str) -> tuple[str, str]:
     return (voz.strip() or voz_canal, estilo.strip()) if barra else (voz_canal, como.strip())
 
 
+def cortar_toma(wav: np.ndarray, sr: int, palabras: list, dirigido: list) -> list[np.ndarray]:
+    """Parte una toma seguida en frases, por el punto más callado entre la última palabra de una y la primera de la siguiente,
+    y pone entre ellas el silencio que pide el guion."""
+    v = max(1, int(0.02 * sr))
+    nivel = np.convolve(np.abs(wav), np.ones(v) / v, mode="same")
+    limites, k = [0], 0
+    for _, texto, _ in dirigido[:-1]:
+        k += len(texto.split())
+        if k >= len(palabras):
+            raise ValueError("no cuadran las palabras")
+        # margen: el reconocedor puede desviarse un poco
+        a = max(limites[-1] + int(0.1 * sr), int((palabras[k - 1][2] - 0.15) * sr))
+        b = min(len(wav) - 1, max(a + int(0.05 * sr), int((palabras[k][1] + 0.15) * sr)))
+        limites.append(a + int(np.argmin(nivel[a:b])))
+    limites.append(len(wav))
+    trozos, umbral = [], 0.02 * float(nivel.max() or 1)
+    for (_, _, pausa), a, b in zip(dirigido, limites, limites[1:]):
+        t = wav[a:b]
+        suena = np.where(np.abs(t) > umbral)[0]
+        if len(suena):
+            t = t[max(0, suena[0] - int(0.03 * sr)): suena[-1] + int(0.08 * sr)]
+        trozos += [t.astype(np.float32), np.zeros(int(pausa * sr), dtype=np.float32)]
+    return trozos
+
+
 def frases_por_linea(guion: str) -> str:
     """Una frase por línea, como la escribe la skill en script.txt."""
     frases = re.findall(r"[^.!?…]+(?:\.\.\.|[.!?…]+)?[\"'»”]?", guion)
@@ -147,6 +174,18 @@ def main():
     print(f"Canal: {canal} · voz {ajustes['voz']} · velocidad {velocidad} · {len(guion.split())} palabras")
     silencio = np.zeros(int(PAUSA * voz.sr), dtype=np.float32)
     trozos = []
+    if dirigido and (os.environ.get("TOMA") or "").strip().lower() != "frases":
+        acento = "" if ajustes.get("idioma") == "en" else ". Native Castilian Spanish from Spain"
+        turnos = [(v, e + acento, t) for (v, e), t in ((voz_y_estilo(c, ajustes["voz"]), t) for c, t, _ in dirigido)]
+        toma = voz.decir_dirigido(turnos)
+        sf.write(carpeta / "audio" / "toma_entera.wav", toma, voz.sr)      # por si hay que cortarla a mano
+        from tiempos_palabras import de_frase
+        try:
+            trozos = cortar_toma(toma, voz.sr, de_frase(toma, voz.sr, guion), dirigido)
+        except ValueError as e:
+            print(f"::warning::No he podido cortar la toma por frases ({e}): va seguida, con sus pausas naturales.")
+            trozos = [toma, silencio]
+        dirigido = []
     for como, texto, pausa in dirigido:
         voz.voz, como = voz_y_estilo(como, ajustes["voz"])
         voz.estilo = como if ajustes.get("idioma") == "en" else f"{como}. Native Castilian Spanish from Spain"
