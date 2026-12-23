@@ -1,0 +1,14 @@
+[full energy, loud and fast from the very first word, a kid who has just dug up a treasure] ¡Hay un videojuego enterrado en este desierto! {0.15}
+[thrilled, confident, bragging] ¡Millones de copias! ¡Y todas del mismo juego! {0.25}
+[caught out, comic groan] Vale. Mito. Una vida menos. {0.3}
+[fast, storytelling] Mil novecientos ochenta y dos. Atari paga una fortuna por hacer el juego de E.T. {0.25}
+[incredulous, speeding up] ¿Y cuánto tiempo le dan a su creador? ¡Cinco semanas! {0.3}
+[comic, breathless] Te caías en un pozo. Salías. Y te caías en otro. {0.3}
+[amused, blunt] Lo llamaron el peor juego de la historia. {0.3}
+[dropping the pace, intriguing, mischievous] Y un día, catorce camiones llenos se fueron al desierto. {0.35}
+[conspiratorial] Con los años, casi todos creían que era una leyenda. {0.3}
+[explosive, triumphant] ¡Hasta que en dos mil catorce, alguien cavó! {0.25}
+[amazed, counting treasure] Salieron unos mil trescientos cartuchos. ¡Y muchos eran de otros juegos! {0.35}
+[curious, leaning in] ¿Y sabes quién estaba allí, mirando el agujero? {0.35}
+[warm, sincerely moved] Su creador. {0.4}
+[big smile, tender and proud, closing the story] Treinta años después, la gente aplaudía al ver salir su juego. {0.1}

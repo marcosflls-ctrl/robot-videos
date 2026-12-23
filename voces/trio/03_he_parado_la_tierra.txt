@@ -1,0 +1,14 @@
+[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain, thrilled] ¡He parado la Tierra en seco! {0.1}
+[Algieba | shouting over the wind, alarmed, fast] ¿¡Y por qué salgo volando!? {0.2}
+[Sulafat | amused, clear] Porque tú no te has parado. Ibas a más de mil doscientos kilómetros por hora. {0.3}
+[Algieba | offended, deadpan] Pero si estaba en el sofá. {0.3}
+[Sulafat | warm, explaining] El suelo gira. Y tú con él. Siempre. {0.3}
+[Fenrir | laughing, villainous] ¡Y no llevas cinturón! {0.3}
+[Sulafat | urgent, ominous, building tension] Y lo peor viene detrás. {0.25}
+[Sulafat | urgent, epic] El viento, los edificios y el mar entero. {0.25}
+[Fenrir | ecstatic] ¡Todo hacia el este! {0.3}
+[Algieba | calm, thinking] ¿Y quién se salva? {0.25}
+[Sulafat | quiet, clever] Quien esté justo en los polos. Allí el suelo casi no se mueve. {0.35}
+[Fenrir | annoyed, realising the mistake] Los polos. Siempre se me olvidan los polos. {0.35}
+[Algieba | very calm, powerful] Gea. Dale cuerda. {0.45}
+[Algieba | warm, half smiling, final] Dile a quien no se levanta del sofá que va a mil doscientos por hora. {0.1}

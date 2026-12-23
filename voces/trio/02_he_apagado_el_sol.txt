@@ -1,0 +1,15 @@
+[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain, triumphant] ¡He apagado el Sol! {0.15}
+[Algieba | quick, sharp, amused] ¡Mentira! Sigo viéndolo. {0.25}
+[Fenrir | teasing, mysterious] Espera ocho minutos. {0.25}
+[Sulafat | clear, fascinated] Es lo que tarda su luz en llegar hasta aquí. {0.5}
+[Fenrir | laughing in the dark] ¡Buenas noches a todos! {0.3}
+[Sulafat | serious, building up] En una semana, el planeta estaría casi a veinte grados bajo cero. {0.25}
+[Algieba | low] ¿Y en un año? {0.2}
+[Sulafat | grave] A más de setenta. Y el mar, cubierto de hielo. {0.3}
+[Fenrir | triumphant, epic] ¡He ganado! {0.35}
+[Sulafat | confident, intriguing, a secret about to be revealed] Te has olvidado de mí. Mira ahí abajo. {0.3}
+[Sulafat | warm, powerful, half smiling] En el fondo del mar, la Tierra sigue caliente. {0.3}
+[Algieba | almost whispered, fascinated] Y allí abajo hay vida que nunca ha visto el Sol. {0.4}
+[Fenrir | small, defeated] ¿Y eso... cómo se apaga? {0.3}
+[Sulafat | warm, final] No se apaga. {0.35}
+[Algieba | very calm, dry humour, final] Dile a quien se deja las luces encendidas que hoy tenía razón. {0.1}

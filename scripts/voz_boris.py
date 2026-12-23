@@ -54,8 +54,12 @@ CANALES = {
     "en_este_pueblo_en": {"voz": "voice_5mbimhceqpq6", "estilo": "lively and playful, telling an unbelievable secret to friends, natural American English",
                           "velocidad": 1.08, "idioma": "en"},
     # Serie «Soy…»: los objetos hablan (cada frase lleva su voz) y Cerrojo los presenta con Algieba.
+    # Los tres de siempre: Cerrojo (Algieba), Tiza (Fenrir) y Gea (Sulafat), cada frase con su voz.
+    "trio": {"voz": "Algieba", "estilo": "calm and close. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "soy": {"voz": "Algieba", "estilo": "very calm, low and close. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "dinero": {"voz": "Puck", "estilo": "lively, curious and close, a bit ironic. Native Castilian Spanish from Spain", "velocidad": 1.1},
+    # Combo: el niño pelirrojo de los videojuegos.
+    "combo": {"voz": "Puck", "estilo": "a cheeky, hyperactive twelve-year-old gamer, bright youthful voice, fast and funny. Native Castilian Spanish from Spain", "velocidad": 1.12},
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
@@ -103,6 +107,16 @@ def voz_y_estilo(como: str, voz_canal: str) -> tuple[str, str]:
     """«Algieba | tranquilo» → ("Algieba", "tranquilo"). Sin barra, la voz es la del canal."""
     voz, barra, estilo = como.partition("|")
     return (voz.strip() or voz_canal, estilo.strip()) if barra else (voz_canal, como.strip())
+
+
+def tomas(turnos: list) -> list[list[int]]:
+    """Gemini mezcla como mucho dos voces por petición. Agrupa las voces de dos en dos (las creadas a medida, solas) y devuelve
+    qué frases van en cada toma: con tres personajes salen dos peticiones, y luego se vuelven a poner en orden."""
+    sola = lambda v: v.startswith(("voice_", "voicekey_"))
+    voces = list(dict.fromkeys(v for v, _, _ in turnos))
+    catalogo = [v for v in voces if not sola(v)]
+    grupos = [catalogo[i:i + 2] for i in range(0, len(catalogo), 2)] + [[v] for v in voces if sola(v)]
+    return [[i for i, (v, _, _) in enumerate(turnos) if v in g] for g in grupos]
 
 
 def cortar_toma(wav: np.ndarray, sr: int, palabras: list, dirigido: list) -> list[np.ndarray]:
@@ -177,14 +191,24 @@ def main():
     if dirigido and (os.environ.get("TOMA") or "").strip().lower() != "frases":
         acento = "" if ajustes.get("idioma") == "en" else ". Native Castilian Spanish from Spain"
         turnos = [(v, e + acento, t) for (v, e), t in ((voz_y_estilo(c, ajustes["voz"]), t) for c, t, _ in dirigido)]
-        toma = voz.decir_dirigido(turnos)
-        sf.write(carpeta / "audio" / "toma_entera.wav", toma, voz.sr)      # por si hay que cortarla a mano
         from tiempos_palabras import de_frase
-        try:
-            trozos = cortar_toma(toma, voz.sr, de_frase(toma, voz.sr, guion), dirigido)
-        except ValueError as e:
-            print(f"::warning::No he podido cortar la toma por frases ({e}): va seguida, con sus pausas naturales.")
-            trozos = [toma, silencio]
+        partes_toma = tomas(turnos)
+        print(f"{len(partes_toma)} petición(es) para {len(turnos)} frases")
+        por_frase = {}
+        for n, frases in enumerate(partes_toma, 1):
+            suyas = [dirigido[i] for i in frases]
+            toma = voz.decir_dirigido([turnos[i] for i in frases])
+            sf.write(carpeta / "audio" / f"toma_{n}.wav", toma, voz.sr)      # por si hay que cortarla a mano
+            try:
+                partidos = cortar_toma(toma, voz.sr, de_frase(toma, voz.sr, " ".join(t for _, t, _ in suyas)), suyas)
+                for k, i in enumerate(frases):
+                    por_frase[i] = partidos[2 * k:2 * k + 2]
+            except ValueError as e:
+                if len(partes_toma) > 1:
+                    raise SystemExit(f"::error::No he podido cortar la toma {n} por frases ({e}). Vuelve a lanzarlo.")
+                print(f"::warning::No he podido cortar la toma por frases ({e}): va seguida, con sus pausas naturales.")
+                por_frase[0] = [toma, silencio]
+        trozos = [x for i in sorted(por_frase) for x in por_frase[i]]
         dirigido = []
     for como, texto, pausa in dirigido:
         voz.voz, como = voz_y_estilo(como, ajustes["voz"])
