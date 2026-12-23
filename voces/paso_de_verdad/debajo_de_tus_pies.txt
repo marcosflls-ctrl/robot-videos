@@ -1,0 +1,9 @@
+[amazed, revealing a secret, punchy] Debajo de tus pies hay un sitio tan caliente como la superficie del Sol. {0.35}
+[mischievous] Y una vez intentamos acercarnos. {0.3}
+[surprised, matter of fact] Un agujero del ancho de un plato. Casi veinte años cavando. {0.35}
+[tension rising] A doce kilómetros, la roca estaba a más de ciento ochenta grados. Esperaban cien. {0.35}
+[eerie, low] Allí abajo, la piedra ya no se portaba como piedra. {0.35}
+[dry, final] Tuvieron que parar. {0.45}
+[serious, emphatic] Y esto pasó de verdad. Península de Kola, Rusia. {0.35}
+[ironic, building up] Doce kilómetros parecen muchísimo. Para llegar al centro faltaban más de seis mil. {0.4}
+[amused, slow, the final punchline] Si la Tierra fuera una manzana, no habrían atravesado ni la piel. {0.1}

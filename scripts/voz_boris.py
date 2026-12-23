@@ -14,6 +14,8 @@ Variables:
     TITULO          título del vídeo (solo para el nombre de la carpeta)
     GUION           texto del guion
     VELOCIDAD       vacío o «canal» = la del canal; si no, un número (1.1 = un 10 % más rápida)
+    TOMA            vacío = el guion dirigido entero en UNA petición (gasta 1 del cupo diario);
+                    «frases» = una petición por frase, como antes (gasta tantas como frases)
     GEMINI_API_KEY  clave de la API de Gemini
 """
 import json
@@ -44,7 +46,16 @@ ESTILO_OSCURO = ("Narrador de historias de miedo en español de España: voz gra
                  "Ritmo pausado, silencios breves antes de lo inquietante y la primera frase dicha despacio, con tensión. Nunca exagerado.")
 ESTILO_EN_OSCURO = ("Narrator of a dark sci-fi horror story in natural American English: low, close and quiet voice, as if telling a secret at night. "
                     "Unhurried pace, short silences before the unsettling parts, and the first sentence said slowly, with tension. Never theatrical.")
+# Serie «En este pueblo…» (dentro de El Otro Pasado): la cuenta Leo. La voz está creada a medida en Google AI Studio, así que
+# el carácter ya va en ella; aquí solo lo que no lleve indicación propia (ver «Guion dirigido»).
+ESTILO_PUEBLO = "lively and playful, telling an unbelievable secret to friends. Native Castilian Spanish from Spain"
 CANALES = {
+    "en_este_pueblo": {"voz": "voice_5mbimhceqpq6", "estilo": ESTILO_PUEBLO, "velocidad": 1.08},
+    "en_este_pueblo_en": {"voz": "voice_5mbimhceqpq6", "estilo": "lively and playful, telling an unbelievable secret to friends, natural American English",
+                          "velocidad": 1.08, "idioma": "en"},
+    # Serie «Soy…»: los objetos hablan (cada frase lleva su voz) y Cerrojo los presenta con Algieba.
+    "soy": {"voz": "Algieba", "estilo": "very calm, low and close. Native Castilian Spanish from Spain", "velocidad": 1.1},
+    "dinero": {"voz": "Puck", "estilo": "lively, curious and close, a bit ironic. Native Castilian Spanish from Spain", "velocidad": 1.1},
     "historia": {"yaml": "canal_historia.yaml", "velocidad": 1.1},
     "medioambiente": {"yaml": "canal_medioambiente.yaml", "velocidad": 1.1},
     "misterios": {"yaml": "canal_misterios.yaml", "velocidad": 1.1},
@@ -69,6 +80,54 @@ def ajustes_canal(canal: str) -> dict:
         if datos.get("velocidad_voz"):
             base["velocidad"] = float(datos["velocidad_voz"])
     return base
+
+
+def guion_dirigido(guion: str) -> list[tuple[str, str, float]]:
+    """Guion dirigido: cada trozo lleva delante cómo se dice, y detrás (opcional) el silencio en segundos.
+
+        [asombrado, como un secreto] ¡En este pueblo, si mientes... flotas! {0.3} [divertido] Una mentira pequeña...
+
+    Con varios personajes, el nombre de la voz de Gemini va delante de una barra: [Algieba | tranquilo] Habla.
+    Devuelve [(cómo, texto, silencio)]. Lista vacía si el guion es normal, sin indicaciones.
+    """
+    trozos = []
+    for como, resto in re.findall(r"\[([^\]]+)\]\s*([^\[]+)", guion):
+        pausa = re.search(r"\{\s*([\d.,]+)\s*\}", resto)
+        texto = re.sub(r"\{[^}]*\}", "", resto).strip()
+        if texto:
+            trozos.append((como.strip(), texto, float(pausa.group(1).replace(",", ".")) if pausa else PAUSA))
+    return trozos
+
+
+def voz_y_estilo(como: str, voz_canal: str) -> tuple[str, str]:
+    """«Algieba | tranquilo» → ("Algieba", "tranquilo"). Sin barra, la voz es la del canal."""
+    voz, barra, estilo = como.partition("|")
+    return (voz.strip() or voz_canal, estilo.strip()) if barra else (voz_canal, como.strip())
+
+
+def cortar_toma(wav: np.ndarray, sr: int, palabras: list, dirigido: list) -> list[np.ndarray]:
+    """Parte una toma seguida en frases, por el punto más callado entre la última palabra de una y la primera de la siguiente,
+    y pone entre ellas el silencio que pide el guion."""
+    v = max(1, int(0.02 * sr))
+    nivel = np.convolve(np.abs(wav), np.ones(v) / v, mode="same")
+    limites, k = [0], 0
+    for _, texto, _ in dirigido[:-1]:
+        k += len(texto.split())
+        if k >= len(palabras):
+            raise ValueError("no cuadran las palabras")
+        # margen: el reconocedor puede desviarse un poco
+        a = max(limites[-1] + int(0.1 * sr), int((palabras[k - 1][2] - 0.15) * sr))
+        b = min(len(wav) - 1, max(a + int(0.05 * sr), int((palabras[k][1] + 0.15) * sr)))
+        limites.append(a + int(np.argmin(nivel[a:b])))
+    limites.append(len(wav))
+    trozos, umbral = [], 0.02 * float(nivel.max() or 1)
+    for (_, _, pausa), a, b in zip(dirigido, limites, limites[1:]):
+        t = wav[a:b]
+        suena = np.where(np.abs(t) > umbral)[0]
+        if len(suena):
+            t = t[max(0, suena[0] - int(0.03 * sr)): suena[-1] + int(0.08 * sr)]
+        trozos += [t.astype(np.float32), np.zeros(int(pausa * sr), dtype=np.float32)]
+    return trozos
 
 
 def frases_por_linea(guion: str) -> str:
@@ -107,11 +166,30 @@ def main():
     carpeta = Path("salida") / nombre
     (carpeta / "audio").mkdir(parents=True, exist_ok=True)
 
-    # 1. La voz, en tandas cortadas al final de una frase
-    partes = tandas(guion)
+    # 1. La voz: trozo a trozo si el guion va dirigido; si no, en tandas cortadas al final de una frase
+    dirigido = guion_dirigido(guion)
+    if dirigido:
+        guion = " ".join(t for _, t, _ in dirigido)     # sin indicaciones, para los subtítulos y los tiempos
+    partes = [] if dirigido else tandas(guion)
     print(f"Canal: {canal} · voz {ajustes['voz']} · velocidad {velocidad} · {len(guion.split())} palabras")
     silencio = np.zeros(int(PAUSA * voz.sr), dtype=np.float32)
     trozos = []
+    if dirigido and (os.environ.get("TOMA") or "").strip().lower() != "frases":
+        acento = "" if ajustes.get("idioma") == "en" else ". Native Castilian Spanish from Spain"
+        turnos = [(v, e + acento, t) for (v, e), t in ((voz_y_estilo(c, ajustes["voz"]), t) for c, t, _ in dirigido)]
+        toma = voz.decir_dirigido(turnos)
+        sf.write(carpeta / "audio" / "toma_entera.wav", toma, voz.sr)      # por si hay que cortarla a mano
+        from tiempos_palabras import de_frase
+        try:
+            trozos = cortar_toma(toma, voz.sr, de_frase(toma, voz.sr, guion), dirigido)
+        except ValueError as e:
+            print(f"::warning::No he podido cortar la toma por frases ({e}): va seguida, con sus pausas naturales.")
+            trozos = [toma, silencio]
+        dirigido = []
+    for como, texto, pausa in dirigido:
+        voz.voz, como = voz_y_estilo(como, ajustes["voz"])
+        voz.estilo = como if ajustes.get("idioma") == "en" else f"{como}. Native Castilian Spanish from Spain"
+        trozos += [voz.decir(texto), np.zeros(int(pausa * voz.sr), dtype=np.float32)]
     for i, p in enumerate(partes, 1):
         print(f"Tanda {i}/{len(partes)}")
         trozos += [voz.decir(p), silencio]

@@ -1,0 +1,14 @@
+[mysterious, close, punchy] En este pueblo, el suelo quema. {0.3}
+[slow, unbelievable fact] Y lleva ardiendo desde mil novecientos sesenta y dos. {0.35}
+[uneasy, looking around] Sale humo del jardín. Sale humo de la carretera. {0.25}
+[low, resigned] Y nadie puede apagarlo. {0.4}
+[lighter, starting the story] Todo empezó quemando basura. {0.3}
+[tension rising, ominous] Pero debajo había una mina de carbón. Y el carbón prendió. {0.4}
+[incredulous] Durante casi veinte años, la gente siguió viviendo encima. {0.4}
+[quiet, suspense] Hasta que un niño vio humo en el jardín de su abuela. {0.3}
+[slow, then sudden] Se acercó. Y el suelo se abrió. {0.45}
+[fast, breathless] Se agarró a unas raíces. Y su primo lo sacó. {0.45}
+[serious, emphatic] Y esto pasó de verdad. Centralia, Estados Unidos. {0.35}
+[sad, clear] Casi todos se marcharon. De mil vecinos, quedaron cinco. {0.4}
+[very low, ominous] El fuego sigue ahí abajo. {0.35}
+[slow, chilling, the end] Y tiene carbón para cien años más. {0.1}

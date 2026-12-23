@@ -1,0 +1,12 @@
+[Fenrir | cocky, playful, thrilled, as if doing a prank] He dibujado un agujero negro en tu cocina. {0.3}
+[Fenrir | teasing, casual] Tranquilo. Es del tamaño de una canica. {0.3}
+[Fenrir | slower, enjoying the reveal] Pero pesa lo mismo que la Tierra entera. {0.45}
+[Fenrir | mock countdown, mischievous] ¿Cuánto tardarías en caer dentro? {0.3}
+[Fenrir | whispered, sharp] Menos de una millonésima de segundo. {0.35}
+[Fenrir | amused, dry] No te daría tiempo ni a decir «¿qué es eso?». {0.4}
+[Fenrir | fast, building up] Detrás de ti van la nevera, el pasillo y el edificio. {0.25}
+[Fenrir | growing, epic] Y después, el planeta entero empieza a caer hacia tu fregadero. {0.4}
+[Fenrir | low, fascinated] Ni la luz de la cocina podría escapar. {0.45}
+[Fenrir | sudden calm, smug] Suerte que yo dibujo con tiza. {0.3}
+[Fenrir | light, quick] Un vaso de agua, y borrado. {0.45}
+[Fenrir | warm, funny, the end of the story] Así que dile a quien friega en tu casa que hoy ha salvado el mundo. {0.1}

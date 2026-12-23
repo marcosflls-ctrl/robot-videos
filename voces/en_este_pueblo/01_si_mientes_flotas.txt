@@ -1,0 +1,30 @@
+[amazed and thrilled, revealing a crazy secret] ¡En este pueblo, si mientes... flotas! {0.35}
+[fast, amused, holding back a laugh] Una mentira pequeña te levanta un palmo. {0.35}
+[building up, then bursting with excitement] ¿Una grande? ¡Ya no bajas! {0.8}
+[matter-of-fact, as if it were totally normal] Por eso todos vamos atados a casa con una cuerda. {0.35}
+[mocking, enjoying the joke] El panadero dijo que el pan era de hoy. {0.6}
+[conspiratorial, impressed] Y el alcalde lleva botas de hierro. {0.35}
+[deadpan, very dry] Nadie pregunta por qué. {0.6}
+[proud and a bit cocky] Yo no había mentido nunca. {0.5}
+[the smile fades, quieter] Pero una noche pregunté: {0.15}
+[small, vulnerable, a little afraid of the answer] Mamá, ¿dónde está papá? {0.6}
+[imitating a mother who smiles too much, sweet and false] De viaje, cariño. Vuelve pronto. {0.55}
+[almost a whisper, slow, with dread] Y entonces le miré los pies. {1.7}
+[breathless, running, urgent] Salí corriendo a la calle y miré al cielo. {0.5}
+[slow, in awe] Lo que yo creía que eran estrellas... {0.5}
+[stunned, very quiet] eran personas. {1.2}
+[voice about to break] Y una tenía mi mismo rizo. {1.3}
+[determined, low] Solo había una forma de llegar hasta él. {0.6}
+[steady, gathering courage] Me solté la cuerda, respiré hondo y dije: {0.6}
+[trembling, trying to sound brave] No tengo miedo. {0.8}
+[tender, smiling, almost a whisper] Y mis pies se despegaron del suelo. {0.6}
+[breathless, relieved, floating up] Subí hasta él. {0.3}
+[small, urgent, needing to know] Papá, ¿qué mentira dijiste? {0.5}
+[imitating a father, low, tender and ashamed] Que no os iba a echar de menos. {0.6}
+[simple, sure, a child who has just solved it] Pues di la verdad. {0.6}
+[moved, very soft] Me abrazó. {0.3}
+[imitating a father, voice breaking with love] Os echo de menos cada noche. {0.7}
+[amazed, a smile growing] Y empezamos a bajar. {0.5}
+[warm, happy] Mamá nos esperaba en la puerta. {0.3}
+[imitating a mother, laughing and crying at once] Ya no está de viaje. {0.5}
+[tender, calm, the end of the story] Y sus pies tocaron el suelo. {0.1}

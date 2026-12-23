@@ -37,6 +37,7 @@ Da servicio a dos grupos de vídeos:
 | Vídeo GTA (motor nuevo) | `video-gta-lienzo.yml` | a mano | `video_lienzo.py` + `remotion/` | Telegram |
 | Vídeo GTA (prueba) | `video-gta.yml` | a mano | `video_gta.py` | Telegram |
 | Vídeo de física (prueba) | `video-fisica.yml` | a mano | `video_fisica.py` | Telegram |
+| Prueba de voces de Gemini | `prueba-voces-gemini.yml` | a mano | `prueba_voces_gemini.py` (crea voces a medida) | Telegram |
 | Prueba de voces | `prueba-voces.yml` | a mano | `voz_kokoro.py`, `voz_chatterbox.py` | Telegram |
 
 - GitHub puede retrasar varias horas los robots programados.

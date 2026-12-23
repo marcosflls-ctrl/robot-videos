@@ -1,0 +1,17 @@
+[Algieba | very calm, low, cool and close, half smiling, as if he already knew the answer] Este táper sabe algo de ti. {0.25}
+[Algieba | relaxed, inviting, quietly powerful] Habla. {0.35}
+[Sadachbia | indignant but funny, punchy, close to the mic] Soy el táper de tu madre. {0.2}
+[Sadachbia | dramatic, mock tragedy] Y llevo ocho meses secuestrado. {0.35}
+[Sadachbia | nostalgic, warm] Salí de casa un domingo, lleno de croquetas. {0.25}
+[Sadachbia | imitating a loving but firm mother] «Me lo devuelves», dijo ella. {0.2}
+[Sadachbia | dry, sceptical] Y tú dijiste que sí. {0.4}
+[Sadachbia | conspiratorial, low] Somos doce. {0.2}
+[Sadachbia | horrified whisper] Ninguno conserva su tapa. {0.3}
+[Algieba | calm, curious, raising an eyebrow] ¿Y a ti para qué te usa? {0.35}
+[Sadachbia | deeply offended, deadpan] Para guardar tornillos. {0.45}
+[Sadachbia | soft, tender, slower] Cada domingo, tu madre cuenta los que le quedan. {0.3}
+[Sadachbia | quiet, sad] Ayer le quedaba uno. {0.45}
+[Sadachbia | expectant] Y hoy te ha llamado. {0.2}
+[Sadachbia | imitating the mother, sweet, a bit guilty-tripping] «He hecho croquetas. Pero no tengo dónde ponértelas». {0.5}
+[Sadachbia | moved, joyful, growing] Esta noche, vuelvo a casa. Y por primera vez, me devuelves lleno. {0.4}
+[Algieba | very calm, final, with a hint of a smile] Ya lo has oído. Devuélvelo. {0.1}

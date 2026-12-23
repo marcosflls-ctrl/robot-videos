@@ -1,0 +1,67 @@
+# Crea tres voces a medida para la serie «En este pueblo…» y las compara con tres del catálogo de Gemini: todas leen el mismo
+# trozo de guion y te llegan por Telegram. No publica nada. Gasta voz de Gemini (unos dos minutos de audio en total).
+# Se lanza a mano: pestaña "Actions" -> "Prueba de voces de Gemini" -> "Run workflow".
+
+name: Prueba de voces de Gemini
+
+on:
+  workflow_dispatch:
+    inputs:
+      disenar:
+        description: "Crear también las tres voces a medida"
+        type: choice
+        options: ["si", "no"]
+        default: "si"
+      voces:
+        description: "Voces del catálogo, separadas por comas («no» = ninguna)"
+        required: false
+        default: "Puck,Leda,Fenrir"
+
+permissions:
+  contents: read
+
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar programas y librerías
+        run: |
+          if ! which ffmpeg; then
+            pip install --quiet imageio-ffmpeg
+            sudo ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          fi
+          pip install --quiet numpy soundfile num2words pyyaml
+      - name: Grabar las voces
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOCES: ${{ github.event.inputs.voces }}
+          DISENAR: ${{ github.event.inputs.disenar }}
+        run: |
+          python scripts/prueba_voces_gemini.py
+          for f in salida/*.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 160k "${f%.wav}.mp3"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voces-gemini
+          path: |
+            salida/*.mp3
+            salida/voces.txt
+      - name: Mandarlas por Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram no está configurado: descarga los audios en 'Artifacts'."
+            exit 0
+          fi
+          for f in salida/*.mp3; do
+            n=$(basename "$f" .mp3)
+            id=$(grep -F "$n" salida/voces.txt | cut -f2)
+            curl -s -o /dev/null -F chat_id="$TELEGRAM_CHAT_ID" -F audio=@"$f" -F title="$n" -F caption="Voz $n ($id)" \
+              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendAudio"
+          done

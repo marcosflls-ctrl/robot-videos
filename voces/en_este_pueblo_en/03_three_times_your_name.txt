@@ -1,0 +1,19 @@
+[thrilled, revealing an unbelievable rule, fast and punchy, natural American English] In this town, if someone says your name three times, you appear. {0.2}
+[amused, matter of fact] No matter where you are. {0.3}
+[holding back a laugh, fast] The mayor can't shower in peace anymore. {0.25}
+[deadpan, quick] And hide and seek lasted one day. {0.4}
+[suddenly quieter, serious] But in my house, there's a name nobody says. {0.3}
+[tender, almost whispering] Teo. My little brother. {0.25}
+[sad, simple] He got lost in the fog. {0.35}
+[sad, a bit faster] Mom called him a thousand times. He never came. {0.4}
+[secretive, determined] Last night, I climbed the lighthouse. {0.3}
+[calling out, louder each time, hopeful] Teo! Teo! Teo! {0.5}
+[startled, breath caught] And I felt a pull. {0.5}
+[stunned, slow] He didn't appear. {0.35}
+[astonished whisper, very clear] I did. {0.5}
+[overwhelmed, moved] Teo was standing right there, in the fog. {0.3}
+[imitating a very small child, proud and sweet] I learned how to say your name. {0.4}
+[urgent, brave] The fog wouldn't let him go. So I grabbed his hand. {0.35}
+[tense, fast] Back home, Mom found my empty bed. {0.3}
+[imitating a mother calling, desperate, louder each time] Leo! Leo! Leo! {0.45}
+[bursting with joy, warm, the end of the story] We both appeared. {0.1}

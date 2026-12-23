@@ -1,0 +1,10 @@
+[intrigued, striking first image, punchy] En este mar, los barcos están varados en la arena. {0.3}
+[dry, desolate] No queda agua. No quedan peces. Solo óxido, en mitad del desierto. {0.35}
+[lighter, nostalgic, starting the story] Hace sesenta años era el cuarto lago más grande del mundo. {0.3}
+[impressed, clear] De aquí salía uno de cada seis peces de la Unión Soviética. {0.35}
+[lower, something is about to go wrong] Hasta que alguien miró los dos ríos que lo llenaban. Y los usó para regar algodón. {0.4}
+[bittersweet, slowing down] El desierto floreció. Y el mar empezó a encoger. {0.35}
+[quiet, sad, simple] Un día, el puerto se quedó sin orilla. {0.45}
+[serious, emphatic] Y esto pasó de verdad. El mar de Aral, entre Kazajistán y Uzbekistán. {0.35}
+[grave, clear] De cada diez partes, se perdieron nueve. {0.5}
+[hopeful, warm, the end of the story] Pero en el norte levantaron una presa. Y allí, el agua está volviendo. {0.1}

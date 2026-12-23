@@ -49,7 +49,7 @@ class MotorVozGemini:
         print(f"Voz: Gemini ({self.modelo}) · {'voz clonada' if self.voz.startswith(('voice_', 'voicekey_')) else 'voz ' + self.voz}")
 
     def _pedir(self, texto):
-        cuerpo = {
+        return self._enviar({
             "model": self.modelo,
             "input": [{
                 "type": "user_input",
@@ -61,7 +61,9 @@ class MotorVozGemini:
             }],
             "response_format": {"type": "audio", "mime_type": "audio/l16", "sample_rate": self.sr},
             "generation_config": {"speech_config": [{"voice": self.voz}]},
-        }
+        })
+
+    def _enviar(self, cuerpo):
         datos = json.dumps(cuerpo).encode("utf-8")
         for intento in range(6):
             req = urllib.request.Request(URL, data=datos, method="POST", headers={
@@ -126,6 +128,30 @@ class MotorVozGemini:
 
 
     # ---------- varias frases en UNA sola petición (ahorra cupo: 1 petición por vídeo) ----------
+
+    def decir_dirigido(self, turnos):
+        """Lee un guion dirigido entero en UNA petición. turnos = [(voz, cómo se dice, texto)]; hasta 2 voces de catálogo.
+
+        Cada frase va como un turno con su propia indicación. Devuelve el audio entero, sin cortar.
+        Documentación: https://ai.google.dev/gemini-api/docs/speech-generation"""
+        voces = list(dict.fromkeys(v for v, _, _ in turnos))
+        if len(voces) > 2 or (len(voces) == 2 and any(v.startswith(("voice_", "voicekey_")) for v in voces)):
+            raise ValueError("Gemini solo mezcla dos voces de catálogo en una petición")
+        contenido = []
+        for v, como, texto in turnos:
+            dicho = texto if (os.environ.get("IDIOMA") or "es") == "en" else a_voz(texto, GLOSARIO_GEMINI)
+            print(f"  · [{v}] {dicho}")
+            nota = {"type": "speech_metadata", "style": como}
+            if len(voces) == 2:
+                nota["speaker"] = v
+            contenido.append({"type": "text", "text": dicho, "annotations": [nota]})
+        habla = [{"voice": voces[0]}] if len(voces) == 1 else {"speakers": [{"speaker": v, "voice": v} for v in voces]}
+        return self._audio(self._enviar({
+            "model": self.modelo,
+            "input": [{"type": "user_input", "content": contenido}],
+            "response_format": {"type": "audio", "mime_type": "audio/l16", "sample_rate": self.sr},
+            "generation_config": {"speech_config": habla},
+        }))
 
     def decir_seguido(self, frases, separador="\n\n"):
         """Lee varias frases en UNA petición y devuelve (audio entero, textos tal como se dijeron).
