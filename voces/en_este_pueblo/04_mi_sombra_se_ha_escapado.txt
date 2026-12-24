@@ -1,0 +1,12 @@
+[full energy, loud and alarmed from the very first word, a kid in shock] ¡Mi sombra se ha escapado! {0.2}
+[fast, matter of fact, as if it were the most normal thing] En este pueblo pasa, si no la sacas a pasear. {0.25}
+[amused, quick] El alcalde lleva tres días sin la suya. {0.25}
+[holding back a laugh, fast] La del panadero abrió otra panadería. Y vende más. {0.35}
+[suddenly intrigued, tension rising] Pero la mía subió al tejado. {0.3}
+[hushed but intense, discovering something] Y no estaba sola. {0.4}
+[slow, describing what he sees, heart beating] A su lado había otra sombra. Bajita. Con moño. {0.45}
+[stunned, tender, voice almost breaking] Era la de mi abuela. {0.45}
+[soft, simple, sad] Ella ya no está. {0.35}
+[moved, a smile coming back] Pero su sombra se quedó a esperarme. {0.5}
+[happy, warm] Ahora la saco cada domingo. {0.3}
+[glowing, tender, the end of the story] Y ella me lleva a verla. {0.1}
