@@ -1,0 +1,13 @@
+[full energy, loud and alarmed from the very first word, a kid in shock] ¡Mi vecino se está borrando! {0.2}
+[fast, matter of fact, as if it were the most normal thing] En este pueblo pasa, si nadie te saluda. {0.25}
+[amused, quick, holding back a laugh] El alcalde saluda hasta a las farolas. Por si acaso. {0.3}
+[suddenly lower, a bit sad] Pero al señor Ramón no lo saludaba nadie. {0.35}
+[worried, counting] Primero perdió los pies. Luego, las manos. {0.3}
+[hushed, sad with a touch of humour] Ayer ya solo quedaba el bigote. {0.4}
+[brave, tender, taking a breath] Llamé a su puerta. Buenos días, señor Ramón. {0.4}
+[amazed, delighted whisper] Y volvió la nariz. {0.3}
+[fast, excited, running] Así que avisé a todo el pueblo. {0.25}
+[shouting with joy, like a whole crowd] ¡Buenos días, señor Ramón! {0.4}
+[moved, soft, a smile] Y apareció entero. Llorando. {0.45}
+[warm, happy] Ahora lo saludo cada mañana. {0.35}
+[tender, direct, the end of the story] Envíaselo a quien hace mucho que no saludas. {0.1}
