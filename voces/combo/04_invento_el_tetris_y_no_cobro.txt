@@ -1,12 +1,18 @@
 [full energy, loud, scandalised from the very first word] ¡Inventó el Tetris y no cobró nada! {0.2}
-[quick, conspiratorial] Era un programador de Moscú. Lo hizo en el trabajo. {0.25}
+[quick, conspiratorial] Era un programador de Moscú. Lo hizo en el trabajo, para probar un ordenador. {0.25}
 [amused, mischievous] Sus compañeros lo probaron. Y ya no podían parar. {0.25}
-[epic, growing] El juego dio la vuelta al mundo. Millones de copias. {0.3}
-[question, then dry and flat] ¿Y para él? Nada. Los derechos eran del Estado. {0.3}
-[bitter, fast] Todos se hacían ricos con sus piezas. {0.3}
-[quiet] Menos él. {0.4}
-[warm, hopeful] Pero el juego le dio un amigo. {0.35}
-[determined, building up] Y años después, ese amigo volvió a Moscú, a por sus derechos. {0.35}
-[triumphant, moved] Y en mil novecientos noventa y seis, por fin, el Tetris fue suyo. {0.4}
+[fast, growing excitement] Se lo copiaban unos a otros, en disquetes. Hasta que salió del país. {0.25}
+[ironic, scandalised] Fuera, varias empresas empezaron a venderlo. Y todas decían que era suyo. {0.3}
+[question, then dry and flat] ¿Y para él? Nada. Los derechos eran del Estado. {0.35}
+[intriguing, a new character enters] Entonces, un hombre voló a Moscú con visado de turista. {0.25}
+[daring, amused] Se plantó en la oficina del Gobierno a pedir el juego. {0.25}
+[tense, low] Lo interrogaron dos horas. {0.3}
+[hushed, slow reveal] Y en aquella sala, callado, estaba el inventor. {0.4}
+[warm, a smile] Se hicieron amigos. {0.35}
+[triumphant, fast] El hombre salió con el contrato firmado. Y el Tetris llegó a la Game Boy. {0.3}
+[epic, then dry and flat] Treinta y cinco millones de copias. ¿Y para el inventor? Otra vez, nada. {0.4}
+[warm, moved] Pero su amigo no se olvidó de él. Lo ayudó a empezar de cero en otro país. {0.35}
+[determined, building up] Y volvió a Moscú, a por sus derechos. {0.35}
+[triumphant, moved] En mil novecientos noventa y seis, por fin, el Tetris fue suyo. {0.4}
 [warm, satisfied, a smile] La última pieza encajó. {0.4}
-[tender, direct, the end] Envíaselo a quien aún espera su momento. {0.1}
+[tender, direct, the end] Envíaselo a ese amigo que nunca se olvidó de ti. {0.1}
