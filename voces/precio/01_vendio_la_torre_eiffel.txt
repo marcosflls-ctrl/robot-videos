@@ -1,0 +1,12 @@
+[full energy, loud, scandalised and amused from the very first word] ¡Este hombre vendió la Torre Eiffel! {0.2}
+[dry, comic] Y no era suya, claro. {0.25}
+[conspiratorial, quick] Se hizo pasar por alguien del Gobierno. {0.2}
+[low, secretive] Reunió a los chatarreros de París, en secreto. {0.25}
+[imitating a pompous official, whispering] La torre se cae. La vendemos como chatarra. {0.3}
+[amused, mischievous] Uno picó. Y le pidió hasta un soborno. {0.25}
+[loud, incredulous, laughing] ¡Y el otro lo pagó! {0.35}
+[fast, comic] Cuando fue a por su torre, el vendedor ya no estaba en Francia. {0.3}
+[question and dry answer] ¿Lo denunció? No. Le dio vergüenza. {0.35}
+[incredulous, building up] Así que el estafador volvió a París, a venderla otra vez. {0.3}
+[firm, satisfied] Pero esa vez, sí lo denunciaron. {0.35}
+[playful, direct, the end] Envíaselo a quien se lo cree todo. {0.1}

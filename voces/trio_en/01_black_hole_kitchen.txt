@@ -1,0 +1,13 @@
+[Fenrir | full energy, loud and fast from the very first word, big smile, cocky villain showing off, natural American English] There's a black hole in your kitchen! {0.15}
+[Algieba | very calm, low, unimpressed, natural American English] How big? {0.2}
+[Fenrir | teasing, as if it were nothing] Like a marble. {0.25}
+[Algieba | calm, precise, slightly ominous] Then it weighs as much as the entire Earth. {0.35}
+[Fenrir | mischievous, delighted] And how long would it take to swallow you? {0.25}
+[Algieba | low, slow, factual] Less than a millionth of a second. {0.3}
+[Fenrir | laughing, villainous] You won't even have time to scream! {0.35}
+[Algieba | calm, building tension] After you goes the fridge, the building, and the whole planet. {0.25}
+[Algieba | low, fascinated] Not even light gets out of there. {0.35}
+[Fenrir | triumphant, epic] And nobody can stop it! {0.4}
+[Algieba | very calm, raising an eyebrow] What did you draw it with? {0.35}
+[Fenrir | suddenly small, realising the mistake] With... chalk. {0.45}
+[Algieba | warm, half smiling, final] Tell whoever does the dishes at your place that they just saved the world. {0.1}

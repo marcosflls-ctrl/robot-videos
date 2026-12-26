@@ -1,0 +1,12 @@
+[full energy, loud and gripping from the very first word, in disbelief] ¡Cayó del cielo sentada en su asiento! {0.2}
+[fast, tense] Un rayo rompió el avión. Y ella siguió cayendo. {0.25}
+[breathless] Tres kilómetros. Hasta la selva. {0.4}
+[hushed, slow, amazed] Abrió los ojos. Estaba viva. Y estaba sola. {0.35}
+[tense, tender] Tenía diecisiete años y un vestido roto. {0.3}
+[intriguing, hope] Entonces recordó lo que le enseñó su padre. {0.3}
+[calm, wise, warm father] Si te pierdes, sigue el agua. El agua lleva a la gente. {0.35}
+[determined] Siguió un arroyo. Luego, un río. {0.3}
+[strained, each one heavier] Un día. Cinco días. Once días. {0.4}
+[relief, growing] Y al fin, una cabaña. Y unos hombres que la llevaron a casa. {0.45}
+[grave, slow] De noventa y dos personas, solo volvió ella. {0.4}
+[quiet, direct, closing the case] Envíaselo a quien te enseñó a no rendirte. {0.1}

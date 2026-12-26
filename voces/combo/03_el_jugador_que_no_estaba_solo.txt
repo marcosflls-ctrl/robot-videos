@@ -1,0 +1,12 @@
+[full energy, intriguing, leaning in, from the very first word] ¡Este guerrero tenía un secreto! {0.2}
+[epic, fast] En el juego era fuerte. Corría cada mañana. {0.3}
+[suddenly quiet, honest] Fuera del juego, su cuerpo casi no podía moverse. {0.35}
+[soft] Sus padres lo veían siempre delante de la pantalla. {0.25}
+[sad, low, like a worried parent] Y pensaban: pobre hijo, qué solo está. {0.4}
+[very soft, respectful] Murió con veinticinco años. {0.45}
+[soft] Sus padres lo contaron en su blog. {0.3}
+[growing, amazed] Y empezaron a llegar mensajes. Muchísimos. {0.3}
+[moved, three different friends speaking] Él me ayudó. Él me escuchó. Él era mi amigo. {0.4}
+[emotional, wonder] A su funeral vinieron jugadores de otros países. {0.45}
+[warm, firm, moved] Nunca estuvo solo. {0.45}
+[tender, direct, the end] Envíaselo a quien conociste jugando. {0.1}

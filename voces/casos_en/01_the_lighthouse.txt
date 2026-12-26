@@ -1,0 +1,14 @@
+[full energy, loud and gripping from the very first word, breaking terrible news, natural American English] Three men vanished from this lighthouse! {0.2}
+[fast, tense, setting the scene] Scotland, nineteen hundred. A ship passes at night, and the light is out. {0.25}
+[grave, quick] Help doesn't arrive for eleven more days. {0.3}
+[slower, listing clues, tension rising] The gate, closed. The clock, stopped. And inside, nobody. {0.45}
+[ironic, conspiratorial] You've probably heard about the overturned chair and the untouched dinner. {0.2}
+[blunt, sharp] A lie. It came from a poem. {0.3}
+[leaning in, ominous, intriguing] What they did find is scarier. {0.4}
+[slow, chilling, almost flat] A coat. Still hanging on its hook. {0.4}
+[tense, building] There was a storm outside. Two of them left in their rain gear. The third went out in his shirt. {0.35}
+[urgent question] What did he hear, to run out like that? {0.35}
+[grave, impressed by the sheer force] At the landing, the sea had ripped away a lifebuoy, more than a hundred feet up. {0.3}
+[calm, factual] The investigation concluded that a wave took all three. {0.35}
+[quiet but intense, moved] Maybe the third man only ran out to warn them. {0.4}
+[solemn, final, closing the case] They were never found. The coat was still on its hook. {0.1}

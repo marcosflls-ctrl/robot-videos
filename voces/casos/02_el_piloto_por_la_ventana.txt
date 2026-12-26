@@ -1,0 +1,15 @@
+[full energy, loud and gripping from the very first word, in disbelief] ¡El piloto salió por la ventana! {0.2}
+[fast, tense, setting the scene] En pleno vuelo. A más de cinco mil metros. {0.25}
+[quick, urgent] Ochenta y siete personas, camino de Málaga. {0.3}
+[sharp, sudden, breathless] Un golpe. El cristal desaparece. Y el aire se lleva al comandante. {0.35}
+[tense, horrified] Solo sus piernas siguen dentro. {0.25}
+[urgent, fast] Un auxiliar se lanza, y lo agarra del cinturón. {0.35}
+[grave, slower] Fuera, viento y hielo. Dentro, todos lo dan por muerto. {0.4}
+[leaning in, intriguing question] ¿Por qué no lo sueltan? {0.35}
+[serious, firm] El copiloto lo prohíbe. Su cuerpo podría golpear un motor. {0.3}
+[strained, impressed, holding on] Aguantan veinte minutos. Por turnos. {0.45}
+[breath held, then amazed and relieved] Aterrizan. Y el comandante, está vivo. {0.45}
+[detective, dry, revealing the culprit] ¿El culpable? Ochenta y cuatro tornillos. {0.25}
+[precise, chilling] Demasiado finos. Por menos de un milímetro. {0.4}
+[warm, moved, solid] Antes de cinco meses, volvió a pilotar. {0.35}
+[quiet, direct, closing the case] Envíaselo a quien no te soltaría. {0.1}

@@ -1,0 +1,14 @@
+[full energy, loud and fast from the very first word, a gamer kid sharing a scandal, big smile] ¡Esta consola nació de una traición! {0.2}
+[fast, excited, conspiratorial] Nintendo y Sony la construyeron juntas. {0.2}
+[proud, playful, imitating someone showing off] Sony la enseñó al mundo, orgullosa. {0.3}
+[suspense, then hitting it] Y al día siguiente, Nintendo anunció que se iba con otra. {0.2}
+[outraged, loud] ¡Delante de todos! {0.4}
+[suddenly low and sad, compassionate] Sony se quedó sola. Con una consola que ya nadie quería. {0.4}
+[quiet, tense] Podía rendirse. {0.35}
+[a smile growing, determined, building up] Pero se quedó con el nombre. {0.25}
+[epic, slow, savouring each word] Play Station. {0.35}
+[fast, triumphant] Y sacó la suya. {0.2}
+[amazed, loud] ¡Vendió más de cien millones! {0.4}
+[curious, playful] ¿Y aquella primera, la que nadie quiso? {0.25}
+[blown away, delighted] Se vendió por trescientos sesenta mil dólares. {0.35}
+[warm, cheeky, final] Envíaselo a quien dejaron tirado. {0.1}
