@@ -1,0 +1,11 @@
+[full energy, loud, running out of breath, a kid in shock] ¡Mi casa me está siguiendo! {0.2}
+[fast, matter of fact, as if it were the most normal thing] En este pueblo, si te vas, tu casa te echa de menos. {0.25}
+[amused, quick, holding back a laugh] La del panadero lo siguió hasta la playa. Con toalla. {0.35}
+[lower, a bit sad] Mi hermana se fue a estudiar muy lejos. {0.3}
+[surprised, excited] Y nuestra casa echó a andar detrás del autobús. {0.3}
+[epic and funny, each one faster] Cruzó el río. Subió la montaña. Perdió dos tejas. {0.35}
+[hushed, night] Llegó de noche, bajo su ventana. {0.35}
+[soft, sad] Mi hermana estaba llorando. {0.35}
+[tender, wonder] La casa encendió la luz de la cocina. {0.35}
+[moved, a big smile] Y mi hermana bajó a cenar. {0.4}
+[tender, direct, the end of the story] Envíaselo a quien vive lejos de casa. {0.1}

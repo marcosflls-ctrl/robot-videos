@@ -1,0 +1,11 @@
+[full energy, loud and astonished from the very first word, a kid showing off a secret] ¡Mi abuela cabe en mi bolsillo! {0.2}
+[fast, matter of fact, as if it were the most normal thing] En este pueblo encoges un poquito cada cumpleaños. {0.25}
+[amused, quick, holding back a laugh] El alcalde ya necesita escalera para subir a la acera. {0.3}
+[funny but tender] Mi abuela cumplió noventa. Y se metió en una taza. {0.35}
+[lower, a bit sad] Le daba vergüenza. No quería que nadie la viera. {0.3}
+[tender, proud] Yo le hice una cama en una caja de cerillas. {0.3}
+[soft, a secret] Y ella me contó una cosa. {0.35}
+[warm old lady voice, very soft and loving] Cuando naciste, tú cabías en mi mano. {0.45}
+[moved, a smile] Así que ahora la llevo yo en la mía. {0.3}
+[happy, bright] A todas partes. {0.4}
+[tender, direct, the end of the story] Envíaselo a quien te llevó en brazos. {0.1}
