@@ -1,0 +1,11 @@
+[full energy, loud and outraged from the very first word, an angry kid] ¡Estoy pegado a mi hermano! {0.2}
+[fast, matter of fact, as if it were the most normal thing] En este pueblo, si te enfadas con alguien, se os pegan las manos. {0.25}
+[amused, quick, holding back a laugh] El alcalde lleva un año pegado a su suegra. {0.3}
+[grumpy, quick] Nosotros nos peleamos por un helado. {0.25}
+[fast, comic, fed up] Fuimos al cole pegados. Al baño, pegados. {0.3}
+[straining, comic] Yo tiraba hacia un lado. Él, hacia el otro. {0.35}
+[soft, night time, very tender] Por la noche, él tuvo miedo. Y yo le dije: estoy aquí. {0.4}
+[two little brothers, shy and quiet] Perdona, dijo él. Perdona, dije yo. {0.35}
+[surprised, light] Y las manos se soltaron. {0.4}
+[moved, a smile] Pero él no me soltó. {0.45}
+[tender, direct, the end of the story] Envíaselo a quien ya no le hablas. {0.1}

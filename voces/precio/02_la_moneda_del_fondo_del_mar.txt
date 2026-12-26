@@ -1,0 +1,12 @@
+[full energy, loud and intriguing from the very first word] ¡Su fortuna está en el fondo del mar! {0.2}
+[incredulous, amused] Y aun así, son ricos. {0.25}
+[quick, storyteller] En esta isla, el dinero son piedras. Más grandes que tú. {0.25}
+[light, adventurous] Las traían en barca, desde otra isla. {0.3}
+[tense, dramatic] Un día, una tormenta. Y una piedra enorme se hundió. {0.35}
+[sad, then a sly question] Lo perdieron todo. ¿O no? {0.35}
+[soft, humble] Volvieron y contaron lo que había pasado. {0.35}
+[warm, a whole village speaking] Y todo el pueblo dijo: os creemos. {0.35}
+[firm, kind] La piedra sigue siendo vuestra. {0.4}
+[wonder] Nadie la volvió a ver. Y seguía valiendo. {0.35}
+[calm, revealing] Porque el dinero es eso: confianza. {0.4}
+[tender, direct, the end] Envíaselo a quien siempre te cree. {0.1}

@@ -1,0 +1,13 @@
+[full energy, urgent and gripping from the very first word] ¡El Titanic se hunde! Y ella ya venía de otro choque. {0.25}
+[quick, intriguing] Era camarera de barco. {0.2}
+[tense, then relief] Su primer gigante chocó contra un buque de guerra. Se salvó. {0.3}
+[ironic, dry] Así que le ofrecieron el barco más seguro del mundo. {0.35}
+[grave, slow] El Titanic. {0.4}
+[hushed, tender, freezing night] Subió a un bote, con un bebé en brazos que no era suyo. {0.3}
+[relief, soft] Se salvaron los dos. {0.35}
+[incredulous] ¿Y qué hizo después? Volver al mar. {0.3}
+[building tension] Cuatro años más tarde, en el tercer barco gemelo. {0.3}
+[urgent, dark] Una explosión. También se hundió. {0.35}
+[determined, admiring] Ella saltó al agua. Y también se salvó. {0.4}
+[calm, a smile] Vivió hasta los ochenta y tres años. {0.4}
+[quiet, direct, closing the case] Envíaselo a quien nada puede hundir. {0.1}

@@ -1,0 +1,12 @@
+[full energy, loud, scandalised from the very first word] ¡Inventó el Tetris y no cobró nada! {0.2}
+[quick, conspiratorial] Era un programador de Moscú. Lo hizo en el trabajo. {0.25}
+[amused, mischievous] Sus compañeros lo probaron. Y ya no podían parar. {0.25}
+[epic, growing] El juego dio la vuelta al mundo. Millones de copias. {0.3}
+[question, then dry and flat] ¿Y para él? Nada. Los derechos eran del Estado. {0.3}
+[bitter, fast] Todos se hacían ricos con sus piezas. {0.3}
+[quiet] Menos él. {0.4}
+[warm, hopeful] Pero el juego le dio un amigo. {0.35}
+[determined, building up] Y años después, ese amigo volvió a Moscú, a por sus derechos. {0.35}
+[triumphant, moved] Y en mil novecientos noventa y seis, por fin, el Tetris fue suyo. {0.4}
+[warm, satisfied, a smile] La última pieza encajó. {0.4}
+[tender, direct, the end] Envíaselo a quien aún espera su momento. {0.1}

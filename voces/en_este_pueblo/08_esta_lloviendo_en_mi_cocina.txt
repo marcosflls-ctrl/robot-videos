@@ -1,0 +1,11 @@
+[full energy, loud and astonished from the very first word, a soaked kid] ¡Está lloviendo en mi cocina! {0.2}
+[fast, matter of fact, as if it were the most normal thing] En este pueblo, si te guardas las lágrimas, llueve en tu casa. {0.25}
+[amused, quick, holding back a laugh] El cartero duerme con flotador. {0.3}
+[lower, worried] En la mía no paraba. Y nadie decía nada. {0.3}
+[quick little dialogue, the kid asking and each one answering too fast] ¿Mamá, estás triste? No. ¿Yo? Tampoco. {0.3}
+[slow, realising] Entonces miré a papá. {0.35}
+[a dad pretending to be fine, then the kid, dry and tender] Estoy bien, dijo. Con el agua por la cintura. {0.4}
+[very tender] Le di un abrazo. Muy largo. {0.4}
+[soft, moved] Y papá, por fin, lloró. {0.45}
+[bright, happy, relieved] Dejó de llover. Y salió el sol en la cocina. {0.4}
+[tender, direct, the end of the story] Envíaselo a quien siempre dice que está bien. {0.1}
